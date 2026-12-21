@@ -5,6 +5,9 @@ import { PageHero } from "@/components/frontend/PageHero";
 import { Section } from "@/components/frontend/Section";
 import { Reveal } from "@/components/frontend/Reveal";
 import { ButtonLink } from "@/components/frontend/Button";
+import { getPublicSettings } from "@/lib/public-data";
+import { getEnv } from "@/lib/env";
+import { buildOrgSchemaFromSettings, serializeJsonLd } from "@/lib/seo/jsonld";
 
 // Content is editable from the admin, so pages must not be frozen at build
 // time. Revalidate every 5 minutes.
@@ -16,9 +19,30 @@ export const metadata: Metadata = {
     "Learn about Lock Shield Firefighting & Safety Equipment Installation LLC — UAE's trusted partner for Civil Defence approved fire protection systems.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // LocalBusiness entity (same @id as home/contact) from admin Settings,
+  // so the About page reinforces the same NAP instead of carrying none.
+  let jsonLdLocalBusiness: ReturnType<typeof buildOrgSchemaFromSettings> | null =
+    null;
+  try {
+    jsonLdLocalBusiness = buildOrgSchemaFromSettings(
+      await getPublicSettings(),
+      getEnv().SITE_URL,
+    );
+  } catch {
+    // DB error fallback: page renders without schema.
+  }
+
   return (
     <>
+      {jsonLdLocalBusiness && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(jsonLdLocalBusiness),
+          }}
+        />
+      )}
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
         title="About"

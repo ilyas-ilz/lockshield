@@ -32,24 +32,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // only advertise URLs that resolve, and there is currently no route rendering
     // a Page, nor a /career/[slug] route. Add each back in the same change that
     // adds its route.
+    // seo.noindex documents stay out: advertising a noindex URL in the
+    // sitemap sends Google contradictory signals.
     [posts, services, projects] = await Promise.all([
-      Post.find({ status: "published" }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
-      Service.find({ status: "published" }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
-      Project.find({ publishStatus: "published" }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
+      Post.find({ status: "published", "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
+      Service.find({ status: "published", "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
+      Project.find({ publishStatus: "published", "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
     ]);
   } catch {
     // Fall through with the static entries below.
     void 0;
   }
 
+  // No lastModified on static routes: stamping `new Date()` on every
+  // regeneration claims every page changed hourly, so Google learns to
+  // ignore the field site-wide — including the real updatedAt values on
+  // posts/services/projects below. Omit rather than fake it.
   const entries: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/services`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/projects`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${SITE_URL}/career`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/services`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/projects`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/blog`, changeFrequency: "daily", priority: 0.8 },
+    { url: `${SITE_URL}/career`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.7 },
   ];
 
   for (const p of posts) {

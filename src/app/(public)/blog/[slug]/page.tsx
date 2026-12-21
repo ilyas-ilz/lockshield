@@ -11,6 +11,7 @@ import { getEnv } from "@/lib/env";
 import { defaultBlogCover } from "@/lib/default-images";
 import { sanitizeRichHtml } from "@/lib/sanitize-html";
 import { buildArticleSchema, buildBreadcrumbSchema, serializeJsonLd } from "@/lib/seo/jsonld";
+import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
 
 // Content is editable from the admin, so pages must not be frozen at build
 // time. Revalidate every 5 minutes.
@@ -31,15 +32,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Article Not Found" };
   }
 
+  // Admin SEO fields win over the post's own title/excerpt — previously
+  // seo.title was ignored entirely and the excerpt shadowed
+  // seo.description, so editing SEO in admin changed nothing here.
+  const title = post.seo?.title?.trim() || post.title;
+  const description = post.seo?.description?.trim() || post.excerpt;
+  const ogImage =
+    post.seo?.ogImage?.trim() || post.coverImage?.url || defaultBlogCover().url;
+
   return {
-    title: post.title,
-    description: post.excerpt || post.seo?.description,
+    title,
+    description,
+    ...(post.seo?.focusKeyword?.trim()
+      ? { keywords: [post.seo.focusKeyword.trim()] }
+      : {}),
+    ...(post.seo?.noindex ? { robots: { index: false, follow: false } } : {}),
+    alternates: { canonical: post.seo?.canonical?.trim() || "./" },
     openGraph: {
+      ...DEFAULT_OPEN_GRAPH,
       type: "article",
       url: "./",
-      title: post.title,
-      description: post.excerpt,
-      images: [post.coverImage?.url || defaultBlogCover().url],
+      title,
+      description,
+      images: [{ url: ogImage, alt: post.title }],
+      ...(post.publishedAt
+        ? { publishedTime: new Date(post.publishedAt).toISOString() }
+        : {}),
+      ...(post.updatedAt
+        ? { modifiedTime: new Date(post.updatedAt).toISOString() }
+        : {}),
     },
   };
 }

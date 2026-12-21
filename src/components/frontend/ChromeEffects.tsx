@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * - Magnetic nudge on [data-magnetic] (hero primary only) — 6px max,
  *   disabled on touch + reduced-motion so it never feels gimmicky.
  */
-export function ChromeEffects({ whatsapp = "+971501234567" }: { whatsapp?: string }) {
+export function ChromeEffects({ whatsapp = "" }: { whatsapp?: string }) {
   const [progress, setProgress] = React.useState(0);
   const [showTop, setShowTop] = React.useState(false);
   const whatsappNumber = (whatsapp || "").replace(/[^0-9]/g, "");
@@ -88,15 +88,18 @@ export function ChromeEffects({ whatsapp = "+971501234567" }: { whatsapp?: strin
           <ArrowUp className="size-5" />
         </button>
 
-        <a
-          href={`https://wa.me/${whatsappNumber}?text=Hello%20Lock%20Shield,%20I%20would%20like%20to%20enquire%20about%20fire%20protection%20services.`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="flex size-13 cursor-pointer items-center justify-center rounded-full bg-emerald-500 text-white shadow-xl transition-all hover:scale-110 hover:bg-emerald-600 active:scale-95 sm:size-14"
-        >
-          <MessageCircle className="size-6 sm:size-7" />
-        </a>
+        {/* No number configured -> no FAB, rather than a dead wa.me/ link. */}
+        {whatsappNumber.length >= 7 && (
+          <a
+            href={`https://wa.me/${whatsappNumber}?text=Hello%20Lock%20Shield,%20I%20would%20like%20to%20enquire%20about%20fire%20protection%20services.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="flex size-13 cursor-pointer items-center justify-center rounded-full bg-emerald-500 text-white shadow-xl transition-all hover:scale-110 hover:bg-emerald-600 active:scale-95 sm:size-14"
+          >
+            <MessageCircle className="size-6 sm:size-7" />
+          </a>
+        )}
       </div>
     </>
   );

@@ -50,6 +50,8 @@ export interface ISettings extends Omit<Document, "_id"> {
     country: string;
     geo?: { lat: number; lng: number };
   };
+  /** schema.org openingHours strings, e.g. "Mo-Sa 08:00-18:00" — feeds LocalBusiness schema + llms.txt. */
+  openingHours: string[];
   socials: { platform: string; url: string }[];
   partnerLinks: { label: string; url: string; rel: string }[];
   nav: { label: string; href: string; children?: { label: string; href: string }[] }[];
@@ -83,6 +85,7 @@ const settingsSchema = new Schema(
       country: { type: String, default: "AE" },
       geo: { lat: Number, lng: Number },
     },
+    openingHours: { type: [String], default: [] },
     socials: [{ _id: false, platform: { type: String, required: true }, url: { type: String, required: true } }],
     // WHY (this is the "ecart backlink" fix): real dofollow anchors to
     // lockshieldcart.com, rendered in the footer + a PartnerCallout block +

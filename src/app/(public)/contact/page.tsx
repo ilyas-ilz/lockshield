@@ -6,6 +6,8 @@ import { PageHero } from "@/components/frontend/PageHero";
 import { Section } from "@/components/frontend/Section";
 import { Reveal } from "@/components/frontend/Reveal";
 import { formatAddressLine } from "@/lib/format";
+import { getEnv } from "@/lib/env";
+import { buildOrgSchemaFromSettings, serializeJsonLd } from "@/lib/seo/jsonld";
 
 // Content is editable from the admin, so pages must not be frozen at build
 // time. Revalidate every 5 minutes.
@@ -32,8 +34,17 @@ interface ContactSettings {
 
 export default async function ContactPage() {
   let settings: ContactSettings = {};
+  let jsonLdLocalBusiness: ReturnType<typeof buildOrgSchemaFromSettings> | null =
+    null;
   try {
-    settings = (await getPublicSettings()) as ContactSettings;
+    const fullSettings = await getPublicSettings();
+    settings = fullSettings as ContactSettings;
+    // Same entity (@id) as the homepage schema, from the same admin
+    // Settings — contact is the page local search lands on.
+    jsonLdLocalBusiness = buildOrgSchemaFromSettings(
+      fullSettings,
+      getEnv().SITE_URL,
+    );
   } catch {
     // DB error fallback
     void 0;
@@ -41,7 +52,8 @@ export default async function ContactPage() {
 
   const phone = settings.phones?.[0] || "+971 4 272 7333";
   const email = settings.emails?.[0] || "info@lockshield.ae";
-  const whatsapp = (settings.whatsapp || "+971 50 123 4567").replace(/[^0-9]/g, "");
+  // Fall back to the business phone, never a placeholder number.
+  const whatsapp = (settings.whatsapp || phone).replace(/[^0-9]/g, "");
 
   const legalName = settings.legalName || "LOCK SHIELD Firefighting and Safety Equipment Installation LLC";
   const fullAddress = formatAddressLine(settings.address);
@@ -52,6 +64,14 @@ export default async function ContactPage() {
 
   return (
     <>
+      {jsonLdLocalBusiness && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(jsonLdLocalBusiness),
+          }}
+        />
+      )}
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         title="Contact"

@@ -4,7 +4,7 @@ import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
 import { Service, Project } from "@/models";
 import { getPublicSettings } from "@/lib/public-data";
 import { getEnv } from "@/lib/env";
-import { buildLocalBusinessSchema, buildFaqSchema, serializeJsonLd } from "@/lib/seo/jsonld";
+import { buildOrgSchemaFromSettings, buildFaqSchema, serializeJsonLd } from "@/lib/seo/jsonld";
 import { HeroSlider } from "@/components/frontend/HeroSlider";
 import type { FAQItem } from "@/components/frontend/FAQAccordion";
 import { Section, SectionHead } from "@/components/frontend/Section";
@@ -123,7 +123,7 @@ const DEFAULT_PROJECTS: CarouselProject[] = [
 export default async function HomePage() {
   let liveServices: PublicService[] = [];
   let liveProjects: CarouselProject[] = [];
-  let jsonLdLocalBusiness: ReturnType<typeof buildLocalBusinessSchema> | null = null;
+  let jsonLdLocalBusiness: ReturnType<typeof buildOrgSchemaFromSettings> | null = null;
 
   try {
     await connectDB();
@@ -163,33 +163,7 @@ export default async function HomePage() {
     // WHY sourced from Settings, not hardcoded: one place (admin > Settings)
     // to correct the phone/address/socials that show up here AND in the
     // footer AND on the contact page, instead of three copies drifting apart.
-    const siteUrl = getEnv().SITE_URL;
-    // Static logo fallback: Google's LocalBusiness rich result wants an
-    // image, and Settings.logoUrl is empty until someone uploads one.
-    const logoPath = settings.logoUrl || "/assets/images/logo-lockshield.png";
-    jsonLdLocalBusiness = buildLocalBusinessSchema({
-      legalName: settings.legalName,
-      alternateNames: ["Lock Shield", "Lockshield", "Lock Shield Fire Safety"],
-      siteUrl,
-      logoUrl: logoPath.startsWith("http") ? logoPath : `${siteUrl}${logoPath}`,
-      phones: settings.phones,
-      emails: settings.emails,
-      address: {
-        poBox: settings.address.poBox,
-        street: settings.address.street,
-        locality: settings.address.locality,
-        country: settings.address.country,
-      },
-      // Mongoose always materializes the geo subdocument, even with no
-      // lat/lng ever set, so a plain `settings.address.geo` truthy-check
-      // would emit an invalid, coordinate-less GeoCoordinates block.
-      geo:
-        typeof settings.address.geo?.lat === "number" && typeof settings.address.geo?.lng === "number"
-          ? settings.address.geo
-          : undefined,
-      socials: settings.socials.map((s) => ({ url: s.url })),
-      partnerLinks: settings.partnerLinks.map((p) => ({ url: p.url })),
-    });
+    jsonLdLocalBusiness = buildOrgSchemaFromSettings(settings, getEnv().SITE_URL);
   } catch {
     // Database fallback
     void 0;

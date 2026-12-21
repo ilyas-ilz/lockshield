@@ -41,7 +41,23 @@ export async function GET() {
   const siteName = settings?.siteName ?? "Lock Shield";
   const legalName = settings?.legalName ?? "LOCK SHIELD Firefighting and Safety Equipment Installation LLC";
   const email = settings?.emails?.[0] ?? "";
-  const phone = settings?.phones?.[0] ?? "";
+  const phones = settings?.phones ?? [];
+  // Full NAP for AI answer engines: an llms.txt without the address/hours
+  // can't answer "where is Lock Shield / when are they open" — the exact
+  // local questions GEO exists for. All sourced from admin Settings.
+  const address = settings?.address
+    ? [
+        settings.address.poBox ? `P.O. Box ${settings.address.poBox}` : "",
+        settings.address.street,
+        settings.address.locality,
+        settings.address.country === "AE" ? "UAE" : settings.address.country,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : "";
+  const openingHours = (settings?.openingHours ?? []).filter(
+    (h) => h.trim() !== "",
+  );
 
   const lines: string[] = [
     `# ${siteName}`,
@@ -49,7 +65,11 @@ export async function GET() {
     `> ${legalName} — Civil Defence approved fire protection systems across the UAE: design, installation, testing and 24/7 annual maintenance.`,
     "",
     `Website: ${SITE_URL}`,
-    `Contact: ${email}${phone ? ` | ${phone}` : ""}`,
+    `Contact: ${email}${phones.length ? ` | ${phones.join(" | ")}` : ""}`,
+    ...(address ? [`Address: ${address}`] : []),
+    ...(openingHours.length
+      ? [`Opening hours: ${openingHours.join("; ")}`]
+      : []),
     "",
     "## Services",
     "",

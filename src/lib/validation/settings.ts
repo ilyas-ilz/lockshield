@@ -29,9 +29,15 @@ export const settingsUpdateSchema = z.object({
       street: z.string().optional(),
       locality: z.string().optional(),
       country: z.string().optional(),
-      geo: z.object({ lat: z.number(), lng: z.number() }).optional(),
+      geo: z
+        .object({
+          lat: z.number().min(-90).max(90),
+          lng: z.number().min(-180).max(180),
+        })
+        .optional(),
     })
     .optional(),
+  openingHours: z.array(z.string().trim().min(1)).optional(),
   socials: z.array(z.object({ platform: z.string().min(1), url: z.string().min(1) })).optional(),
   partnerLinks: z.array(partnerLinkSchema).optional(),
   nav: z.array(navItemSchema).optional(),

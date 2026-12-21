@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { buildLocalBusinessSchema, type OrgInput } from "../jsonld";
+import {
+  buildLocalBusinessSchema,
+  buildOrgSchemaFromSettings,
+  buildServiceSchema,
+  type OrgInput,
+} from "../jsonld";
 
 const ORG: OrgInput = {
   legalName: "LOCK SHIELD Firefighting and Safety Equipment Installation LLC",
@@ -47,5 +52,50 @@ describe("serializeJsonLd", () => {
     const { serializeJsonLd } = await import("../jsonld");
     const data = { name: "A & B <Fire> " + String.fromCharCode(0x2028) + " Safety", list: [1, "x"] };
     expect(JSON.parse(serializeJsonLd(data))).toEqual(data);
+  });
+});
+
+describe("buildOrgSchemaFromSettings", () => {
+  const settings = {
+    legalName: ORG.legalName,
+    phones: ORG.phones,
+    emails: ORG.emails,
+    address: { street: "Hor Al Anz, Deira", locality: "Dubai", country: "AE" },
+    socials: [],
+    partnerLinks: [],
+  };
+
+  it("emits openingHours when set in admin", () => {
+    const schema = buildOrgSchemaFromSettings(
+      { ...settings, openingHours: ["Mo-Sa 08:00-18:00"] },
+      "https://www.lockshield.ae",
+    );
+    expect(schema.openingHours).toEqual(["Mo-Sa 08:00-18:00"]);
+  });
+
+  it("ignores 0,0 geo (the admin number field's empty state)", () => {
+    const schema = buildOrgSchemaFromSettings(
+      {
+        ...settings,
+        address: { ...settings.address, geo: { lat: 0, lng: 0 } },
+      },
+      "https://www.lockshield.ae",
+    );
+    expect(schema).not.toHaveProperty("geo");
+  });
+});
+
+describe("buildServiceSchema", () => {
+  it("links the provider to the LocalBusiness @id", () => {
+    const schema = buildServiceSchema({
+      name: "Annual Maintenance Contract (AMC)",
+      description: "Quarterly inspections",
+      url: "https://www.lockshield.ae/services/annual-maintenance-contract",
+      providerName: ORG.legalName,
+      providerId: "https://www.lockshield.ae/#organization",
+    });
+    expect(schema.provider["@id"]).toBe(
+      "https://www.lockshield.ae/#organization",
+    );
   });
 });

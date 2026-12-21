@@ -21,6 +21,8 @@ export interface OrgInput {
     country: string;
   };
   geo?: { lat: number; lng: number };
+  /** schema.org openingHours strings, e.g. "Mo-Sa 08:00-18:00". */
+  openingHours?: string[];
   socials: { url: string }[];
   partnerLinks: { url: string }[];
 }
@@ -55,6 +57,7 @@ export function buildLocalBusinessSchema(org: OrgInput) {
           },
         }
       : {}),
+    ...(org.openingHours?.length ? { openingHours: org.openingHours } : {}),
     areaServed: "AE",
     // Set: the cart domain is entered as both a social and a partner link in Settings.
     sameAs: [
@@ -64,6 +67,62 @@ export function buildLocalBusinessSchema(org: OrgInput) {
       ]),
     ],
   };
+}
+
+/** Structural subset of Settings the org schema needs (keeps this file DB-free). */
+export interface OrgSettingsInput {
+  legalName: string;
+  logoUrl?: string;
+  phones: string[];
+  emails: string[];
+  address: {
+    poBox?: string;
+    street: string;
+    locality: string;
+    country: string;
+    geo?: { lat?: number; lng?: number };
+  };
+  openingHours?: string[];
+  socials: { url: string }[];
+  partnerLinks: { url: string }[];
+}
+
+/**
+ * LocalBusiness schema straight from admin Settings — the one mapping used
+ * by home, contact and about, so an address/phone edit in admin updates
+ * the entity everywhere instead of only on the homepage.
+ */
+export function buildOrgSchemaFromSettings(settings: OrgSettingsInput, siteUrl: string) {
+  // Static logo fallback: Google's LocalBusiness rich result wants an
+  // image, and Settings.logoUrl is empty until someone uploads one.
+  const logoPath = settings.logoUrl || "/assets/images/logo-lockshield.png";
+  return buildLocalBusinessSchema({
+    legalName: settings.legalName,
+    alternateNames: ["Lock Shield", "Lockshield", "Lock Shield Fire Safety"],
+    siteUrl,
+    logoUrl: logoPath.startsWith("http") ? logoPath : `${siteUrl}${logoPath}`,
+    phones: settings.phones,
+    emails: settings.emails,
+    address: {
+      poBox: settings.address.poBox,
+      street: settings.address.street,
+      locality: settings.address.locality,
+      country: settings.address.country,
+    },
+    // Mongoose always materializes the geo subdocument, even with no
+    // lat/lng ever set, so a plain truthy-check would emit an invalid,
+    // coordinate-less GeoCoordinates block.
+    geo:
+      typeof settings.address.geo?.lat === "number" &&
+      typeof settings.address.geo?.lng === "number" &&
+      // 0,0 is the admin number field's empty state, not a Dubai office.
+      !(settings.address.geo.lat === 0 && settings.address.geo.lng === 0)
+        ? { lat: settings.address.geo.lat, lng: settings.address.geo.lng }
+        : undefined,
+    openingHours: settings.openingHours?.filter((h) => h.trim() !== ""),
+    socials: settings.socials.map((s) => ({ url: s.url })),
+    partnerLinks: settings.partnerLinks.map((p) => ({ url: p.url })),
+  });
 }
 
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
@@ -131,6 +190,9 @@ export function buildServiceSchema(svc: {
   description: string;
   url: string;
   providerName: string;
+  /** @id of the LocalBusiness entity (siteUrl + "/#organization") so the
+   * service attaches to the same entity the homepage schema declares. */
+  providerId?: string;
   areaServed?: string;
 }) {
   return {
@@ -139,7 +201,11 @@ export function buildServiceSchema(svc: {
     name: svc.name,
     description: svc.description,
     url: svc.url,
-    provider: { "@type": "LocalBusiness", name: svc.providerName },
+    provider: {
+      "@type": "LocalBusiness",
+      ...(svc.providerId ? { "@id": svc.providerId } : {}),
+      name: svc.providerName,
+    },
     areaServed: svc.areaServed ?? "AE",
   };
 }

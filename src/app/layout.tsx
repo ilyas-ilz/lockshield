@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import { getEnv } from "@/lib/env";
+import { getPublicSettings } from "@/lib/public-data";
 import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
 import "./globals.css";
 
@@ -25,26 +26,66 @@ function siteUrl(): URL {
   }
 }
 
-export const metadata: Metadata = {
-  // SITE_URL decides the one host Google indexes; every canonical/og:url
-  // below resolves against it, so apex vs www is a single env var.
-  metadataBase: siteUrl(),
-  title: {
-    // Pages pass the bare topic; the brand is appended once, here.
-    template: "%s | Lock Shield UAE",
-    default: "Lock Shield | Certified Firefighting & Safety Equipment Dubai UAE",
-  },
-  description:
-    "Civil Defence Approved Firefighting & Safety Solutions in Dubai & UAE. Annual Maintenance Contracts (AMC), FM-200, Fire Extinguishers, and Fire Suppression Systems.",
-  // "./" is resolved against each page's own pathname, so every page gets a
-  // self-referencing canonical and the www/apex duplicate collapses to one.
-  alternates: { canonical: "./" },
-  openGraph: DEFAULT_OPEN_GRAPH,
-  icons: {
-    icon: "/assets/images/favicon-32x32.png",
-    apple: "/assets/images/logo-shield.png",
-  },
-};
+// WHY generateMetadata instead of a static export: Admin > Settings >
+// Default SEO (Settings.defaultSeo in Mongo) was editable but nothing read
+// it, so saving a new default title/description changed nothing. It now
+// supplies the site-wide defaults; per-page metadata still overrides.
+// defaultSeo.canonical is deliberately NOT applied here — a single
+// site-wide canonical would point every page at one URL. Canonicals stay
+// self-referencing per page ("./" below) unless a page sets its own.
+export async function generateMetadata(): Promise<Metadata> {
+  let defaultSeo: {
+    title?: string;
+    description?: string;
+    ogImage?: string;
+    noindex?: boolean;
+    focusKeyword?: string;
+  } = {};
+  try {
+    defaultSeo = (await getPublicSettings()).defaultSeo ?? {};
+  } catch {
+    // DB unreachable: fall through to the hardcoded defaults below so a
+    // Mongo outage never strips titles/descriptions from the whole site.
+  }
+
+  const title =
+    defaultSeo.title?.trim() ||
+    "Lock Shield | Certified Firefighting & Safety Equipment Dubai UAE";
+  const description =
+    defaultSeo.description?.trim() ||
+    "Civil Defence Approved Firefighting & Safety Solutions in Dubai & UAE. Annual Maintenance Contracts (AMC), FM-200, Fire Extinguishers, and Fire Suppression Systems.";
+
+  return {
+    // SITE_URL decides the one host Google indexes; every canonical/og:url
+    // below resolves against it, so apex vs www is a single env var.
+    metadataBase: siteUrl(),
+    title: {
+      // Pages pass the bare topic; the brand is appended once, here.
+      template: "%s | Lock Shield UAE",
+      default: title,
+    },
+    description,
+    ...(defaultSeo.focusKeyword?.trim()
+      ? { keywords: [defaultSeo.focusKeyword.trim()] }
+      : {}),
+    ...(defaultSeo.noindex ? { robots: { index: false, follow: false } } : {}),
+    // "./" is resolved against each page's own pathname, so every page gets a
+    // self-referencing canonical and the www/apex duplicate collapses to one.
+    alternates: { canonical: "./" },
+    openGraph: {
+      ...DEFAULT_OPEN_GRAPH,
+      title,
+      description,
+      ...(defaultSeo.ogImage?.trim()
+        ? { images: [{ url: defaultSeo.ogImage.trim(), alt: title }] }
+        : {}),
+    },
+    icons: {
+      icon: "/assets/images/favicon-32x32.png",
+      apple: "/assets/images/logo-shield.png",
+    },
+  };
+}
 
 // Runs before hydration so the admin never flashes light-then-dark (or the
 // sidebar open-then-collapsed) on load.
@@ -74,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // and correct. Doesn't suppress mismatches on any other attribute or
     // any child content, only this element's own tag.
     <html
-      lang="en"
+      lang="en-AE"
       style={
         {
           "--font-archivo": FONT_ARCHIVO,

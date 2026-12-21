@@ -3,7 +3,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, CheckCircle2, ArrowRight, ChevronRight, FileText } from "lucide-react";
-import { getPublishedService, publishedServiceSlugs } from "@/lib/public-data";
+import { getPublishedService, getPublicSettings, publishedServiceSlugs } from "@/lib/public-data";
+import { getEnv } from "@/lib/env";
+import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
+import {
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+  serializeJsonLd,
+} from "@/lib/seo/jsonld";
 import { BlockRenderer } from "@/components/frontend/BlockRenderer";
 import { QuickQuoteForm } from "@/components/frontend/QuickQuoteForm";
 import { Reveal } from "@/components/frontend/Reveal";
@@ -103,13 +110,34 @@ const SERVICE_FALLBACKS: Record<string, { title: string; summary: string; detail
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = await getPublishedService(slug).catch(() => null);
+  const seo = service?.seo;
 
-  const title = service?.title || SERVICE_FALLBACKS[slug]?.title || "Service Details";
-  const desc = service?.summary || SERVICE_FALLBACKS[slug]?.summary || "Fire protection service by Lock Shield UAE";
+  const baseTitle = service?.title || SERVICE_FALLBACKS[slug]?.title || "Service Details";
+  // Admin SEO title wins. Otherwise add the location buyers search with —
+  // "Annual Maintenance Contract (AMC)" alone never matches "AMC Dubai".
+  const title =
+    seo?.title?.trim() ||
+    (/dubai|uae/i.test(baseTitle) ? baseTitle : `${baseTitle} in Dubai, UAE`);
+  const desc =
+    seo?.description?.trim() ||
+    service?.summary ||
+    SERVICE_FALLBACKS[slug]?.summary ||
+    "Fire protection service by Lock Shield UAE";
+  const ogImage = seo?.ogImage?.trim() || service?.coverImage?.url;
 
   return {
     title,
     description: desc,
+    ...(seo?.focusKeyword?.trim() ? { keywords: [seo.focusKeyword.trim()] } : {}),
+    ...(seo?.noindex ? { robots: { index: false, follow: false } } : {}),
+    alternates: { canonical: seo?.canonical?.trim() || "./" },
+    openGraph: {
+      ...DEFAULT_OPEN_GRAPH,
+      url: "./",
+      title,
+      description: desc,
+      ...(ogImage ? { images: [{ url: ogImage, alt: baseTitle }] } : {}),
+    },
   };
 }
 
@@ -118,6 +146,7 @@ interface ServiceDoc {
   summary: string;
   coverImage?: { url: string; alt?: string };
   blocks?: Record<string, unknown>[];
+  seo?: { description?: string };
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
@@ -142,8 +171,39 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const details = fallback?.details || [];
   const blocks = service?.blocks || [];
 
+  // Service + Breadcrumb JSON-LD: the builders existed but service pages
+  // never emitted them, so only blog posts carried structured data.
+  const siteUrl = getEnv().SITE_URL;
+  let providerName =
+    "LOCK SHIELD Firefighting and Safety Equipment Installation LLC";
+  try {
+    providerName = (await getPublicSettings()).legalName || providerName;
+  } catch {
+    // DB fallback: static legal name above.
+  }
+  const jsonLdService = buildServiceSchema({
+    name: title,
+    description: service?.seo?.description?.trim() || summary || "",
+    url: `${siteUrl}/services/${slug}`,
+    providerName,
+    providerId: `${siteUrl}/#organization`,
+  });
+  const jsonLdBreadcrumb = buildBreadcrumbSchema([
+    { name: "Home", url: siteUrl },
+    { name: "Services", url: `${siteUrl}/services` },
+    { name: title, url: `${siteUrl}/services/${slug}` },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdService) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdBreadcrumb) }}
+      />
       {/* Header */}
       <section className="relative overflow-hidden bg-ink pb-12 pt-28 text-white sm:pb-16 sm:pt-32 lg:pt-36">
         <div className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-10" />

@@ -49,6 +49,19 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
       { name: "address.street", label: "Street Address", type: "text" },
       { name: "address.locality", label: "City / Emirate", type: "text" },
       { name: "address.country", label: "Country Code", type: "text", help: "Two letters, e.g. AE" },
+      {
+        name: "address.geo.lat",
+        label: "Latitude (Google Maps pin)",
+        type: "number",
+        help: "From Google Maps: right-click the office pin. Leave 0 if unsure — 0,0 is ignored in schema.",
+      },
+      { name: "address.geo.lng", label: "Longitude (Google Maps pin)", type: "number" },
+      {
+        name: "openingHours",
+        label: "Opening Hours (schema format)",
+        type: "stringArray",
+        help: "One per line, e.g. Mo-Sa 08:00-18:00. Used in LocalBusiness schema and llms.txt.",
+      },
     ],
   },
   {
