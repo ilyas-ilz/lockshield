@@ -274,7 +274,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </h2>
                   <p className="text-sm leading-relaxed text-ink/65 sm:text-base">
                     Lock Shield delivers certified implementation for {title} conforming strictly to
-                    Dubai Civil Defence (DCD) regulations, UAE Fire and Life Safety Codes of Practice,
+                    Civil Defence regulations in each emirate, UAE Fire and Life Safety Codes of Practice,
                     and NFPA guidelines. Our licensed engineers carry out full system lifecycle
                     management.
                   </p>
@@ -306,7 +306,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-ink/60 sm:text-sm">
                     Every installation and maintenance inspection is accompanied by official
-                    documentation and certificates accepted by Dubai Civil Defence and insurance
+                    documentation and certificates for the Civil Defence authority in your emirate and insurance
                     underwriters.
                   </p>
                 </div>

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { relatedServiceForPost, servicePageContent } from "../service-pages";
 
 describe("service page content", () => {
-  it.each(["annual-maintenance-contract", "fire-alarm-installation"])(
+  it.each(["annual-maintenance-contract", "fire-alarm-installation", "fm-200-special-systems"])(
     "%s fits search result limits once the brand suffix is added",
     (slug) => {
       const page = servicePageContent(slug)!;
@@ -12,7 +12,7 @@ describe("service page content", () => {
   );
 
   it("has no content for other slugs, including inherited object keys", () => {
-    expect(servicePageContent("fm-200-special-systems")).toBeNull();
+    expect(servicePageContent("fire-extinguisher-refilling")).toBeNull();
     expect(servicePageContent("constructor")).toBeNull();
   });
 

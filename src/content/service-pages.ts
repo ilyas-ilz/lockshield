@@ -29,12 +29,12 @@ export interface ServiceSection {
 }
 
 const AMC: ServicePageContent = {
-  heading: "Fire Alarm & Fire Fighting AMC in Dubai",
-  seoTitle: "Fire Alarm & Fire Fighting AMC in Dubai",
+  heading: "Fire Alarm & Fire Fighting AMC in Dubai & UAE",
+  seoTitle: "Fire Alarm & Fire Fighting AMC Dubai, UAE",
   seoDescription:
-    "Fire AMC in Dubai for alarms, sprinklers, pumps, extinguishers and suppression systems. Quarterly visits, 24/7 call-out and Civil Defence paperwork.",
+    "Fire AMC in Dubai and across the UAE for alarms, sprinklers, pumps and extinguishers. Quarterly visits, 24/7 call-out and Civil Defence paperwork.",
   answer:
-    "A fire AMC (annual maintenance contract) is a yearly agreement in which a Civil Defence approved company inspects, tests and services the fire alarm and fire fighting systems in your building. Lock Shield maintains these systems across Dubai and the UAE, with quarterly visits, a full annual test and priority 24/7 emergency call-out for contract holders.",
+    "A fire AMC (annual maintenance contract) is a yearly agreement in which a Civil Defence approved company inspects, tests and services the fire alarm and fire fighting systems in your building. Lock Shield maintains these systems in Dubai, Abu Dhabi, Sharjah and all other emirates, with quarterly visits, a full annual test and priority 24/7 emergency call-out for contract holders.",
   sections: [
     {
       heading: "What our fire AMC covers",
@@ -105,7 +105,7 @@ const AMC: ServicePageContent = {
     {
       heading: "Labour-only or comprehensive AMC?",
       intro:
-        "Fire AMC quotes in Dubai usually follow one of two models. Compare the scope, not only the price.",
+        "Fire AMC quotes in the UAE usually follow one of two models. Compare the scope, not only the price.",
       layout: "cards",
       items: [
         {
@@ -119,7 +119,7 @@ const AMC: ServicePageContent = {
       ],
     },
     {
-      heading: "What affects the cost of a fire AMC in Dubai",
+      heading: "What affects the cost of a fire AMC in the UAE",
       intro:
         "There is no single price, because a small shop and a tower need very different work. These points decide your quotation:",
       layout: "checks",
@@ -146,7 +146,7 @@ const AMC: ServicePageContent = {
   ],
   faqs: [
     {
-      q: "Is a fire AMC mandatory in Dubai?",
+      q: "Is a fire AMC mandatory in Dubai and the UAE?",
       a: "Building owners in the UAE must have their fire safety systems maintained regularly by a company licensed by Civil Defence, and an annual maintenance contract is the normal way to show this. The exact paperwork depends on your building type and emirate, so we confirm it during the survey.",
     },
     {
@@ -154,7 +154,7 @@ const AMC: ServicePageContent = {
       a: "Our standard fire AMC has quarterly visits, which means four a year, including a full annual test. Some systems or sites need extra visits, and these are written into your quotation.",
     },
     {
-      q: "How much does a fire AMC cost in Dubai?",
+      q: "How much does a fire AMC cost in the UAE?",
       a: "The price depends on the building size, the number and type of systems, their condition and whether spare parts are included. We visit the site free of charge and then send a written quotation.",
     },
     {
@@ -184,12 +184,12 @@ const AMC: ServicePageContent = {
 };
 
 const FIRE_ALARM: ServicePageContent = {
-  heading: "Fire Alarm Installation in Dubai",
-  seoTitle: "Fire Alarm Installation Company in Dubai",
+  heading: "Fire Alarm Installation in Dubai & UAE",
+  seoTitle: "Fire Alarm Installation Company Dubai, UAE",
   seoDescription:
-    "Fire alarm installation in Dubai: design, Civil Defence drawings, addressable or conventional panels, wiring, testing and handover. Free site survey.",
+    "Fire alarm installation in Dubai and across the UAE: design, Civil Defence drawings, panels, wiring, testing and handover. Free site survey.",
   answer:
-    "Fire alarm installation in Dubai covers system design, Civil Defence drawing approval, wiring, device fitting, testing and handover, and must be done by a Civil Defence approved company. Lock Shield handles all of these stages for shops, offices, restaurants, warehouses and towers, and can maintain the system afterwards.",
+    "Fire alarm installation in the UAE covers system design, Civil Defence drawing approval, wiring, device fitting, testing and handover, and must be done by a Civil Defence approved company. Lock Shield handles all of these stages for shops, offices, restaurants, warehouses and towers in Dubai, Abu Dhabi, Sharjah and all other emirates, and can maintain the system afterwards.",
   sections: [
     {
       heading: "What we install",
@@ -281,7 +281,7 @@ const FIRE_ALARM: ServicePageContent = {
       ],
     },
     {
-      heading: "What affects fire alarm installation cost in Dubai",
+      heading: "What affects fire alarm installation cost in the UAE",
       intro: "We quote after seeing the site or drawings, because these points change the price:",
       layout: "checks",
       items: [
@@ -296,11 +296,11 @@ const FIRE_ALARM: ServicePageContent = {
   ],
   faqs: [
     {
-      q: "Who can install a fire alarm system in Dubai?",
-      a: "The work must be done by a company approved by Dubai Civil Defence, using approved equipment and following approved drawings. Ask to see the company's current approval before you sign a contract.",
+      q: "Who can install a fire alarm system in Dubai and the UAE?",
+      a: "The work must be done by a company approved by the Civil Defence authority for the emirate where the building is, using approved equipment and following approved drawings. Ask to see the company's current approval before you sign a contract.",
     },
     {
-      q: "How much does fire alarm installation cost in Dubai?",
+      q: "How much does fire alarm installation cost in the UAE?",
       a: "It depends on the size of the site, the number of devices, the type of panel and the condition of any existing wiring. Send us your drawings or book a free site visit, and we will prepare a written quotation.",
     },
     {
@@ -323,6 +323,10 @@ const FIRE_ALARM: ServicePageContent = {
       q: "Does a new fire alarm need maintenance?",
       a: "Yes. Detectors get dirty and batteries weaken, so the system needs regular testing. We can include it in an annual maintenance contract with quarterly visits.",
     },
+    {
+      q: "Do you install fire alarm systems outside Dubai?",
+      a: "Yes. We cover Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Civil Defence approval steps differ between emirates, so tell us the site location when you ask for a quotation.",
+    },
   ],
   related: [
     { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
@@ -332,9 +336,165 @@ const FIRE_ALARM: ServicePageContent = {
   ],
 };
 
+const FM200: ServicePageContent = {
+  heading: "FM-200 Fire Suppression System in Dubai & UAE",
+  seoTitle: "FM200 Fire Suppression System Dubai, UAE",
+  seoDescription:
+    "FM200 system design, installation, refilling and room integrity testing in Dubai and across the UAE for server rooms, data centres and electrical rooms.",
+  answer:
+    "An FM-200 (FM200) system puts out a fire with a clean gas instead of water. It discharges in 10 seconds or less and leaves no residue, so servers and electrical equipment are not soaked. Lock Shield designs, installs, tests and refills FM-200 systems in Dubai, Abu Dhabi, Sharjah and all other emirates, including the Civil Defence drawings.",
+  sections: [
+    {
+      heading: "Where FM-200 is used",
+      intro: "FM-200 suits closed rooms where water would cause as much damage as the fire, or where work must restart quickly.",
+      layout: "checks",
+      items: [
+        { text: "Server rooms and data centres" },
+        { text: "Electrical, switchgear and UPS rooms" },
+        { text: "Telecom and control rooms" },
+        { text: "Archives, record stores and rooms holding valuable items" },
+        { text: "Laboratories and rooms with sensitive equipment" },
+      ],
+    },
+    {
+      heading: "How an FM-200 system works",
+      layout: "steps",
+      items: [
+        {
+          term: "Detection",
+          text: "Smoke detectors watch the room. Many systems wait for two detectors to agree, which helps prevent an accidental discharge.",
+        },
+        {
+          term: "Warning",
+          text: "Sounders and lights tell people to leave. A short delay gives them time to get out and close the door.",
+        },
+        {
+          term: "Shutdown",
+          text: "The panel can stop the air conditioning and close dampers, so the gas stays in the room.",
+        },
+        {
+          term: "Discharge",
+          text: "The cylinder valve opens and the gas fills the room through the nozzles in 10 seconds or less.",
+        },
+        {
+          term: "Hold",
+          text: "The gas must stay in the room long enough to stop the fire from starting again. This is why the room has to be well sealed.",
+        },
+      ],
+    },
+    {
+      heading: "Our FM-200 services",
+      layout: "cards",
+      items: [
+        {
+          term: "Design and approval",
+          text: "Room volume and gas quantity calculations, nozzle and pipe layout, and drawings for Civil Defence approval.",
+        },
+        {
+          term: "Supply and installation",
+          text: "UL listed and FM approved cylinders, valves and release solenoids, with pipework, nozzles, detection and control panel.",
+        },
+        {
+          term: "Room integrity test",
+          text: "A door fan test that measures how much the room leaks and whether it can hold the gas for the required time.",
+        },
+        {
+          term: "Cylinder refilling",
+          text: "Refilling after a discharge, or when a weight or pressure check shows the cylinder has lost gas.",
+        },
+        {
+          term: "Hydrostatic testing",
+          text: "Pressure testing of the cylinder itself when it is due, to confirm it is safe to refill and use.",
+        },
+        {
+          term: "Early smoke detection",
+          text: "Connection to aspirating (VESDA) detection, which samples the air and warns before smoke is visible.",
+        },
+      ],
+    },
+    {
+      heading: "FM-200 or another system?",
+      intro: "FM-200 is not right for every room. This is how the usual options compare:",
+      layout: "cards",
+      items: [
+        {
+          term: "FM-200 (HFC-227ea)",
+          text: "Fast, compact and well proven. It has a high global warming potential, so supply is being reduced internationally.",
+        },
+        {
+          term: "FK-5-1-12 (Novec 1230 type)",
+          text: "Also a clean agent, with a very low global warming potential. 3M has left the Novec business, but other makers supply the same type of fluid.",
+        },
+        {
+          term: "Carbon dioxide (CO2)",
+          text: "Effective, but dangerous to people at the levels used to put out a fire, so it is not suitable for normally occupied rooms.",
+        },
+        {
+          term: "Water sprinklers",
+          text: "Protect the building itself and may still be required. Water can damage live equipment in the room.",
+        },
+      ],
+    },
+    {
+      heading: "What affects FM-200 system and refilling prices",
+      intro: "Prices are set per room or per cylinder. We need these details to quote:",
+      layout: "checks",
+      items: [
+        { text: "Room length, width and height, including the ceiling void and raised floor" },
+        { text: "How well the room is sealed around doors, cables and ducts" },
+        { text: "Number and size of cylinders, and the length of pipework" },
+        { text: "Detection type and connection to the main fire alarm panel" },
+        { text: "For refilling: cylinder size, brand, amount of gas lost and hydrostatic test date" },
+        { text: "The current market price of the gas" },
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: "Is FM-200 safe for people?",
+      a: "FM-200 is designed for use in rooms where people work, at the correct design concentration. Everyone should still leave when the alarm sounds, because the fire and heated gas can produce harmful fumes. The room must be ventilated before anyone goes back in.",
+    },
+    {
+      q: "Is FM-200 being phased out?",
+      a: "FM-200 is an HFC gas, and HFC production is being reduced step by step under international agreements. That is a reduction, not an immediate ban, and existing systems can normally stay in service. For a new room, ask us to compare it with a low global warming alternative before you decide.",
+    },
+    {
+      q: "How often should FM-200 cylinders be checked?",
+      a: "Cylinder weight and pressure are normally checked every six months, along with the detection and release controls. We can include these checks in your fire maintenance contract.",
+    },
+    {
+      q: "When does an FM-200 cylinder need refilling?",
+      a: "It must be refilled after any discharge, and when a check shows that weight or pressure has dropped below the allowed limit. We also look for the cause of the leak, so the new gas is not lost in the same way.",
+    },
+    {
+      q: "What is a room integrity test?",
+      a: "A fan is fitted in the doorway to measure how much air leaks from the room. The result shows whether the gas would stay long enough to control a fire. The test should be repeated when new cables, ducts or walls change the room.",
+    },
+    {
+      q: "Does an FM-200 system need Civil Defence approval in the UAE?",
+      a: "Yes. The system should be designed and installed by a Civil Defence approved company, following approved drawings. We prepare and submit these drawings as part of the project.",
+    },
+    {
+      q: "How much does an FM-200 system cost in the UAE?",
+      a: "The main factors are the room volume and the amount of gas it needs. Send us the room size and its use, or book a free site visit, and we will prepare a written quotation.",
+    },
+    {
+      q: "Do you install and refill FM-200 systems outside Dubai?",
+      a: "Yes. We cover Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Civil Defence approval steps differ between emirates, so tell us the site location when you ask for a quotation.",
+    },
+  ],
+  related: [
+    { label: "Project: Emirates NBD server rooms", href: "/projects/emirates-nbd" },
+    { label: "Fire alarm installation", href: "/services/fire-alarm-installation" },
+    { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
+    { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+  ],
+};
+
 const SERVICE_PAGES: ReadonlyMap<string, ServicePageContent> = new Map([
   ["annual-maintenance-contract", AMC],
   ["fire-alarm-installation", FIRE_ALARM],
+  ["fm-200-special-systems", FM200],
 ]);
 
 export function servicePageContent(slug: string): ServicePageContent | null {
@@ -360,8 +520,15 @@ const FIRE_ALARM_POSTS: ReadonlySet<string> = new Set([
   "why-fire-alarm-system-is-important",
 ]);
 
+/** Gas suppression articles that lead to the FM-200 page. */
+const FM200_POSTS: ReadonlySet<string> = new Set([
+  "protecting-data-centers-fm-200-clean-agent-suppression",
+  "suppression-and-special-hazard-systems",
+]);
+
 export function relatedServiceForPost(slug: string): { label: string; href: string } | null {
   if (AMC_POSTS.has(slug)) return { label: AMC.heading, href: "/services/annual-maintenance-contract" };
   if (FIRE_ALARM_POSTS.has(slug)) return { label: FIRE_ALARM.heading, href: "/services/fire-alarm-installation" };
+  if (FM200_POSTS.has(slug)) return { label: FM200.heading, href: "/services/fm-200-special-systems" };
   return null;
 }
