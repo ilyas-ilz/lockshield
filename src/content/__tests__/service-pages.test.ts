@@ -2,7 +2,14 @@ import { describe, it, expect } from "vitest";
 import { relatedServiceForPost, servicePageContent } from "../service-pages";
 
 describe("service page content", () => {
-  it.each(["annual-maintenance-contract", "fire-alarm-installation", "fm-200-special-systems"])(
+  it.each([
+    "annual-maintenance-contract",
+    "fire-alarm-installation",
+    "fm-200-special-systems",
+    "fire-extinguisher-refilling",
+    "designing-drawing-civil-defence-approval",
+    "kitchen-fire-suppression-systems",
+  ])(
     "%s fits search result limits once the brand suffix is added",
     (slug) => {
       const page = servicePageContent(slug)!;
@@ -12,7 +19,8 @@ describe("service page content", () => {
   );
 
   it("has no content for other slugs, including inherited object keys", () => {
-    expect(servicePageContent("fire-extinguisher-refilling")).toBeNull();
+    expect(servicePageContent("fire-system-products-supply")).toBeNull();
+    expect(servicePageContent("fire-extinguisher-refilling")?.heading).toContain("Refilling");
     expect(servicePageContent("constructor")).toBeNull();
   });
 
@@ -21,6 +29,9 @@ describe("service page content", () => {
       "/services/annual-maintenance-contract",
     );
     expect(relatedServiceForPost("what-is-fire-alarm-system")?.href).toBe("/services/fire-alarm-installation");
-    expect(relatedServiceForPost("fire-extinguisher-types")).toBeNull();
+    expect(relatedServiceForPost("fire-extinguisher-types")?.href).toBe("/services/fire-extinguisher-refilling");
+    expect(
+      relatedServiceForPost("how-to-get-dcd-approval-for-restaurants-and-other-fit-outs-in-uae")?.href,
+    ).toBe("/services/designing-drawing-civil-defence-approval");
   });
 });

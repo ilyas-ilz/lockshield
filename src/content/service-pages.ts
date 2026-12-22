@@ -491,10 +491,232 @@ const FM200: ServicePageContent = {
   ],
 };
 
+const EXTINGUISHER: ServicePageContent = {
+  heading: "Fire Extinguisher Refilling & Testing in Dubai & UAE",
+  seoTitle: "Fire Extinguisher Refilling Dubai, UAE",
+  seoDescription:
+    "Fire extinguisher refilling, hydrostatic testing and certification in Dubai and the UAE for CO2, DCP, foam and water units, with Civil Defence tags.",
+  answer:
+    "Fire extinguishers must be refilled after any use, when the pressure gauge leaves the green zone, and at their scheduled service interval, with hydrostatic pressure testing of the cylinder when due. Lock Shield refills, tests and certifies CO2, dry chemical powder (DCP), foam and water extinguishers in Dubai, Abu Dhabi, Sharjah and all other emirates, and tags each unit for Civil Defence inspection.",
+  sections: [
+    {
+      heading: "Extinguisher types we refill and test",
+      layout: "cards",
+      items: [
+        { term: "CO2 extinguishers", text: "For electrical rooms and equipment fires. Checked by weight, refilled with carbon dioxide, and hydrostatic tested when due." },
+        { term: "Dry chemical powder (DCP)", text: "The common multi-purpose extinguisher for offices, warehouses and vehicles. Powder condition, pressure and seals are checked at every refill." },
+        { term: "Foam extinguishers", text: "For flammable liquid risks such as fuel stores and workshops. Foam concentrate is replaced at its service interval." },
+        { term: "Water extinguishers", text: "For wood, paper and textile fires. Never use water on electrical or oil fires — we advise on the right type for each area." },
+        { term: "Clean agent extinguishers", text: "For server rooms and sensitive equipment where powder or water would cause damage." },
+        { term: "Trolley and wheeled units", text: "Larger wheeled extinguishers for warehouses, factories and fuel areas, serviced on site or at our workshop." },
+      ],
+    },
+    {
+      heading: "How refilling and testing works",
+      layout: "steps",
+      items: [
+        { term: "Inspection", text: "We check the cylinder body, valve, hose, gauge, weight and service history, and confirm the extinguisher type suits the risk in that area." },
+        { term: "Discharge and internal check", text: "The extinguisher is safely discharged, opened and inspected inside for corrosion or powder caking." },
+        { term: "Hydrostatic test when due", text: "Cylinders are pressure tested with water at their due interval to confirm the body is still safe. A cylinder that fails is condemned, not refilled." },
+        { term: "Refill and pressurise", text: "Refilled with the correct agent quantity and pressurised to the manufacturer's specification, with new seals where needed." },
+        { term: "Tag and certify", text: "Each unit gets a dated service tag and is recorded on the service certificate your Civil Defence inspection and AMC file need." },
+        { term: "Return and placement", text: "Units are returned to their wall brackets or cabinets. Ask us about loan extinguishers so your premises are never left unprotected during service." },
+      ],
+    },
+    {
+      heading: "When does an extinguisher need service?",
+      layout: "checks",
+      items: [
+        { text: "After any use, even a short discharge — pressure and agent are no longer guaranteed" },
+        { text: "When the pressure gauge needle is outside the green zone" },
+        { text: "When the service tag date has passed, or the tag is missing" },
+        { text: "Visible damage, corrosion, a cracked hose or a broken safety pin/seal" },
+        { text: "Before a Civil Defence inspection, trade licence renewal or insurance survey" },
+        { text: "Hydrostatic test due date reached for the cylinder type" },
+      ],
+    },
+    {
+      heading: "What affects refilling prices",
+      intro: "Refilling is priced per unit. To quote accurately we need:",
+      layout: "checks",
+      items: [
+        { text: "Extinguisher type and size (for example 6 kg DCP, 5 kg CO2)" },
+        { text: "Number of units and whether collection/delivery is needed" },
+        { text: "Whether hydrostatic testing is due" },
+        { text: "Condition of valves, hoses and gauges if parts must be replaced" },
+        { text: "Site location and access hours" },
+      ],
+    },
+  ],
+  faqs: [
+    { q: "How often should fire extinguishers be refilled in the UAE?", a: "Extinguishers are inspected at every scheduled maintenance visit, refilled after any use or pressure loss, and serviced at the interval for their type. Cylinders also need hydrostatic pressure testing when due. If your service tag is expired, book a refill before your next Civil Defence inspection." },
+    { q: "Can you refill extinguishers at our premises?", a: "Basic inspection and exchange can be done on site. Refilling and hydrostatic testing are workshop processes, so units are collected and returned, with loan extinguishers available so your building stays protected." },
+    { q: "What is hydrostatic testing?", a: "The empty cylinder is filled with water and pressurised above its working pressure to prove the body is still safe. It is done at set intervals for each extinguisher type. A cylinder that fails must be taken out of service." },
+    { q: "Do we get a certificate after refilling?", a: "Yes. Each extinguisher receives a dated service tag, and we issue a service record listing the units serviced, which supports Civil Defence inspections, AMC documentation and insurance requirements." },
+    { q: "Which extinguisher type do we need?", a: "It depends on the fire risk: DCP for general areas, CO2 for electrical equipment, foam for flammable liquids, water for ordinary combustibles, and wet chemical for commercial kitchens. During a free site visit we check each area and advise." },
+    { q: "Do you supply new extinguishers as well?", a: "Yes. If a cylinder fails testing or is beyond economical repair, we supply certified replacement extinguishers, wall brackets, cabinets and signage, and dispose of the condemned unit safely." },
+    { q: "Do you cover areas outside Dubai?", a: "Yes. We collect and deliver across Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Share your unit list and location for a written quotation." },
+  ],
+  related: [
+    { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
+    { label: "Kitchen fire suppression systems", href: "/services/kitchen-fire-suppression-systems" },
+    { label: "Fire system products supply", href: "/services/fire-system-products-supply" },
+    { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+  ],
+};
+
+const DCD_APPROVAL: ServicePageContent = {
+  heading: "Civil Defence Drawing & Approval in Dubai & UAE",
+  seoTitle: "Civil Defence Approval Dubai, UAE",
+  seoDescription:
+    "Fire design, shop drawings and Dubai Civil Defence approval for fit-outs, restaurants and warehouses in the UAE, through to completion certificate.",
+  answer:
+    "Most commercial fit-outs and buildings in Dubai need fire protection drawings approved by Dubai Civil Defence (DCD) before installation, and a completion certificate after inspection. Lock Shield's engineers prepare fire alarm, fire fighting and suppression designs and shop drawings, submit them through the Civil Defence portal, answer comments, and support the project through installation, testing and final approval in Dubai and other emirates.",
+  sections: [
+    {
+      heading: "What needs Civil Defence approval",
+      layout: "checks",
+      items: [
+        { text: "Office, retail and restaurant fit-outs that change layout, occupancy or kitchen equipment" },
+        { text: "New warehouses, factories and industrial units" },
+        { text: "Fire alarm, sprinkler, fire pump and hose reel installations or major modifications" },
+        { text: "Kitchen hood suppression and FM-200 / clean agent systems" },
+        { text: "Changes of use, mezzanines and additional floors" },
+        { text: "Trade licence activities that require a Civil Defence no-objection or completion certificate" },
+      ],
+    },
+    {
+      heading: "How the approval process works",
+      layout: "steps",
+      items: [
+        { term: "Site survey and scope", text: "We review the premises, existing systems and the authority requirements for your activity and building type." },
+        { term: "Design and calculations", text: "Fire alarm layout, sprinkler and hose reel coverage, pump duty and hydraulic calculations, and suppression design where required, to UAE Fire and Life Safety Code and NFPA standards." },
+        { term: "Shop drawings", text: "AutoCAD drawings showing devices, pipework, equipment locations and details in the format Civil Defence reviewers expect." },
+        { term: "Submission and comments", text: "Drawings are submitted through the Civil Defence portal. We respond to reviewer comments and resubmit revisions until approval." },
+        { term: "Installation to approved drawings", text: "Systems are installed exactly as approved, using certified materials, so inspection does not fail on deviations." },
+        { term: "Testing, inspection and certificate", text: "We test and commission the systems, attend the Civil Defence inspection, clear any snags, and support issuance of the completion certificate." },
+      ],
+    },
+    {
+      heading: "Systems we design and get approved",
+      layout: "cards",
+      items: [
+        { term: "Fire alarm systems", text: "Addressable and conventional detection, voice evacuation, and cause-and-effect programming for the building." },
+        { term: "Fire fighting systems", text: "Sprinklers, hose reels, landing valves, breeching inlets and fire pump sets sized by hydraulic calculation." },
+        { term: "Kitchen hood suppression", text: "UL-300 wet chemical systems for restaurant and hotel kitchens, including gas shut-off interlocks." },
+        { term: "FM-200 and clean agent", text: "Gas suppression design for server, electrical and control rooms, with room integrity requirements." },
+        { term: "Emergency lighting and exit signs", text: "Escape route lighting and signage layouts for safe evacuation." },
+        { term: "Fire extinguishers and cabinets", text: "Correct extinguisher types and locations shown on the approved layout." },
+      ],
+    },
+    {
+      heading: "What affects approval time and cost",
+      layout: "checks",
+      items: [
+        { text: "Premises size, occupancy type and whether it is a fit-out or a new building" },
+        { text: "Number of systems involved: alarm only, or alarm plus sprinklers, pumps and suppression" },
+        { text: "Quality of existing drawings — a measured survey may be needed first" },
+        { text: "Authority comments and how quickly the landlord or consultant provides documents" },
+        { text: "Whether installation and AMC are included with the design package" },
+      ],
+    },
+  ],
+  faqs: [
+    { q: "Do I need DCD approval for a small office fit-out?", a: "Usually yes if the fit-out changes partitions, ceilings, occupancy or fire system coverage. The building management and Civil Defence requirements for your activity decide. Send us the layout and we will confirm what approval is needed before you commit." },
+    { q: "How long does Dubai Civil Defence approval take?", a: "It depends on project size, drawing quality and reviewer comments. Straightforward fit-outs move faster when drawings are complete and calculations are included first time. We give a realistic timeline after reviewing your layout and documents." },
+    { q: "Can you take over a project another contractor started?", a: "Yes. We review existing drawings, approval status and installed work, identify gaps against the approved design and code, and prepare revised submissions or rectification plans." },
+    { q: "What documents do you need from us?", a: "Typically the tenancy contract or title documents, trade licence, existing architectural layout, and any previous Civil Defence approvals for the premises. We confirm the exact list for your emirate and activity at the start." },
+    { q: "Do you only prepare drawings, or install as well?", a: "Both. We can provide design and approval only, or a full package: design, approval, supply, installation, testing, completion certificate and annual maintenance. One responsible contractor avoids gaps between drawing and site work." },
+    { q: "Do you handle approvals outside Dubai?", a: "Yes. We support Civil Defence approvals in Abu Dhabi, Sharjah and the other emirates. Requirements and portals differ by emirate, so tell us the site location when you enquire." },
+    { q: "What happens after the completion certificate?", a: "Your fire systems must be maintained under an annual maintenance contract (AMC) with periodic testing and records for renewal inspections. We can include AMC from handover so compliance never lapses." },
+  ],
+  related: [
+    { label: "Fire alarm installation", href: "/services/fire-alarm-installation" },
+    { label: "Kitchen fire suppression systems", href: "/services/kitchen-fire-suppression-systems" },
+    { label: "FM-200 fire suppression systems", href: "/services/fm-200-special-systems" },
+    { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
+  ],
+};
+
+const KITCHEN: ServicePageContent = {
+  heading: "Kitchen Fire Suppression System in Dubai & UAE",
+  seoTitle: "Kitchen Fire Suppression System Dubai, UAE",
+  seoDescription:
+    "UL-300 kitchen hood fire suppression design, installation and maintenance in Dubai and the UAE for restaurants and hotels, with Civil Defence approval.",
+  answer:
+    "A kitchen fire suppression system automatically detects a fire under the cooking hood and discharges wet chemical agent over the appliances and into the duct, while shutting off the gas or power supply. Lock Shield designs, installs and maintains UL-300 certified kitchen hood suppression systems for restaurants, hotels, cafes and commercial kitchens in Dubai, Abu Dhabi, Sharjah and all other emirates, including Civil Defence drawings and approval.",
+  sections: [
+    {
+      heading: "What the system protects",
+      layout: "cards",
+      items: [
+        { term: "Cooking appliances", text: "Fryers, grills, ranges, ovens and other equipment under the hood, each with correctly aimed discharge nozzles." },
+        { term: "Hood and plenum", text: "The extraction hood where grease collects and fires spread quickly." },
+        { term: "Extraction duct", text: "Nozzles inside the duct stop fire travelling through the building's ductwork." },
+        { term: "Gas and power supply", text: "Automatic shut-off of gas and electrical supply to cooking equipment when the system discharges." },
+        { term: "People and premises", text: "Fast automatic action plus a manual pull station at the exit, so staff can activate the system while evacuating." },
+      ],
+    },
+    {
+      heading: "How a kitchen suppression system works",
+      layout: "steps",
+      items: [
+        { term: "Detection", text: "Heat-sensitive fusible links in the hood melt at a set temperature when flames or extreme heat reach them." },
+        { term: "Release", text: "The control head releases the wet chemical cylinder. Staff can also pull the manual station near the exit." },
+        { term: "Discharge", text: "Wet chemical sprays through nozzles over appliances, hood and duct, cooling the oil and forming a foam blanket that prevents re-ignition." },
+        { term: "Shut-off", text: "Gas valves close and power to cooking equipment is cut, removing the heat source." },
+        { term: "Alarm", text: "The system can signal the building fire alarm panel so occupants are alerted immediately." },
+      ],
+    },
+    {
+      heading: "Our kitchen suppression services",
+      layout: "cards",
+      items: [
+        { term: "Design and DCD approval", text: "System sizing for your hood and appliance line-up, drawings and Civil Defence submission for restaurant licensing." },
+        { term: "Supply and installation", text: "UL-300 listed wet chemical systems installed and commissioned by certified technicians." },
+        { term: "Semi-annual maintenance", text: "Inspection of nozzles, caps, fusible links, pull station, cylinder pressure and gas shut-off, as manufacturers and NFPA 96 require." },
+        { term: "Refilling after discharge", text: "Cylinder refill, link and cap replacement, clean-up guidance and re-commissioning after any activation." },
+        { term: "Modification for new equipment", text: "Re-design when appliances are added, moved or replaced, so nozzle coverage stays correct." },
+        { term: "Wet chemical extinguishers", text: "Class K / wet chemical portable extinguishers for kitchen staff as a second line of defence." },
+      ],
+    },
+    {
+      heading: "What affects kitchen suppression prices",
+      layout: "checks",
+      items: [
+        { text: "Hood length and number of appliances to protect" },
+        { text: "Duct length and number of duct nozzles required" },
+        { text: "Cylinder size and number of cylinders" },
+        { text: "Gas shut-off valve size and fire alarm interface requirements" },
+        { text: "Whether Civil Defence drawings and approval are included" },
+        { text: "Maintenance contract length and visit frequency" },
+      ],
+    },
+  ],
+  faqs: [
+    { q: "Is a kitchen suppression system mandatory in Dubai restaurants?", a: "Commercial kitchens in the UAE are required to have approved fire protection for cooking operations, and Civil Defence approval for restaurant fit-outs normally includes a UL-300 hood suppression system. We confirm the exact requirement for your premises and activity during the survey." },
+    { q: "How often must the system be maintained?", a: "Kitchen suppression systems need semi-annual inspection and maintenance by a competent company, including fusible link replacement and nozzle cap checks, plus after any discharge or appliance change. We provide maintenance contracts with records for inspection." },
+    { q: "What happens after the system discharges?", a: "Do not restart cooking. The area must be cleaned, the cause investigated, and the system refilled, recharged and re-commissioned by a certified technician before the kitchen reopens. Call us for emergency refill service." },
+    { q: "Can you install a system in an existing kitchen?", a: "Yes. Most of our installations are in operating or fitted kitchens. We survey the hood, appliances and duct, design nozzle coverage, and schedule installation to minimise closure time." },
+    { q: "What if we change or add cooking equipment?", a: "Tell us before the change. Nozzle positions and agent quantity are designed for a specific appliance line-up; moving a fryer or adding a grill without updating the system can leave it unprotected and fail inspection." },
+    { q: "Do you cover hotels and central kitchens?", a: "Yes, from single cafe hoods to hotel and central production kitchens with multiple hoods. We also maintain systems installed by other manufacturers, subject to parts availability." },
+    { q: "Do you provide Civil Defence approval with installation?", a: "Yes. Design drawings, submission and inspection support are available as part of the package, together with fire alarm and extinguisher requirements for the premises." },
+  ],
+  related: [
+    { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+    { label: "Fire extinguisher refilling and testing", href: "/services/fire-extinguisher-refilling" },
+    { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
+    { label: "Project: Farsi Restaurant kitchen suppression", href: "/projects/farsi-restaurant" },
+  ],
+};
+
 const SERVICE_PAGES: ReadonlyMap<string, ServicePageContent> = new Map([
   ["annual-maintenance-contract", AMC],
   ["fire-alarm-installation", FIRE_ALARM],
   ["fm-200-special-systems", FM200],
+  ["fire-extinguisher-refilling", EXTINGUISHER],
+  ["designing-drawing-civil-defence-approval", DCD_APPROVAL],
+  ["kitchen-fire-suppression-systems", KITCHEN],
 ]);
 
 export function servicePageContent(slug: string): ServicePageContent | null {
@@ -526,9 +748,24 @@ const FM200_POSTS: ReadonlySet<string> = new Set([
   "suppression-and-special-hazard-systems",
 ]);
 
+/** Extinguisher articles that lead to the refilling page. */
+const EXTINGUISHER_POSTS: ReadonlySet<string> = new Set([
+  "choosing-the-right-extinguisher-for-oil-and-gas-facilities",
+  "fire-extinguisher-types",
+  "your-guide-to-fire-safety-and-fire-extinguishers",
+]);
+
+/** Approval articles that lead to the Civil Defence approval page. */
+const DCD_POSTS: ReadonlySet<string> = new Set([
+  "how-to-get-dcd-approval-for-restaurants-and-other-fit-outs-in-uae",
+  "understanding-dubai-civil-defence-approval-commercial-fitouts",
+]);
+
 export function relatedServiceForPost(slug: string): { label: string; href: string } | null {
   if (AMC_POSTS.has(slug)) return { label: AMC.heading, href: "/services/annual-maintenance-contract" };
   if (FIRE_ALARM_POSTS.has(slug)) return { label: FIRE_ALARM.heading, href: "/services/fire-alarm-installation" };
   if (FM200_POSTS.has(slug)) return { label: FM200.heading, href: "/services/fm-200-special-systems" };
+  if (EXTINGUISHER_POSTS.has(slug)) return { label: EXTINGUISHER.heading, href: "/services/fire-extinguisher-refilling" };
+  if (DCD_POSTS.has(slug)) return { label: DCD_APPROVAL.heading, href: "/services/designing-drawing-civil-defence-approval" };
   return null;
 }
