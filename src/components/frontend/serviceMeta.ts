@@ -38,6 +38,7 @@ export function serviceIcon(slug: string): LucideIcon {
 export function serviceImage(slug: string): string {
   const s = slug.toLowerCase();
   if (s.includes("maintenance") || s.includes("amc")) return "/assets/images/installation.webp";
+  if (s.includes("alarm")) return "/assets/images/installation.webp";
   if (s.includes("design") || s.includes("drawing") || s.includes("approval") || s.includes("dcd"))
     return "/assets/images/designing-1.webp";
   if (s.includes("kitchen") || s.includes("hood") || s.includes("restaurant"))

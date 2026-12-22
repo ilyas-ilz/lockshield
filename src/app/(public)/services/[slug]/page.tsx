@@ -43,6 +43,12 @@ const SERVICE_FALLBACKS: Record<string, { title: string; summary: string; detail
       "Detailed digital maintenance logs and compliance reporting",
     ],
   },
+  "fire-alarm-installation": {
+    title: "Fire Alarm Installation",
+    summary:
+      "Fire alarm design, Civil Defence drawings, installation, testing and handover for shops, offices, restaurants, warehouses and towers.",
+    details: [],
+  },
   "designing-drawing-civil-defence-approval": {
     title: "Designing, Drawing & Civil Defence Approval",
     summary:

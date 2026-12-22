@@ -175,6 +175,7 @@ const AMC: ServicePageContent = {
     },
   ],
   related: [
+    { label: "Fire alarm installation", href: "/services/fire-alarm-installation" },
     { label: "Fire extinguisher refilling and testing", href: "/services/fire-extinguisher-refilling" },
     { label: "Kitchen fire suppression systems", href: "/services/kitchen-fire-suppression-systems" },
     { label: "FM-200 fire suppression systems", href: "/services/fm-200-special-systems" },
@@ -182,8 +183,158 @@ const AMC: ServicePageContent = {
   ],
 };
 
+const FIRE_ALARM: ServicePageContent = {
+  heading: "Fire Alarm Installation in Dubai",
+  seoTitle: "Fire Alarm Installation Company in Dubai",
+  seoDescription:
+    "Fire alarm installation in Dubai: design, Civil Defence drawings, addressable or conventional panels, wiring, testing and handover. Free site survey.",
+  answer:
+    "Fire alarm installation in Dubai covers system design, Civil Defence drawing approval, wiring, device fitting, testing and handover, and must be done by a Civil Defence approved company. Lock Shield handles all of these stages for shops, offices, restaurants, warehouses and towers, and can maintain the system afterwards.",
+  sections: [
+    {
+      heading: "What we install",
+      intro:
+        "A fire alarm is a chain of devices, and it is only as good as its weakest link. We supply and connect the full system.",
+      layout: "cards",
+      items: [
+        {
+          term: "Control panel",
+          text: "The brain of the system. It receives every signal, shows where the alarm is and triggers the sounders.",
+        },
+        {
+          term: "Smoke and heat detectors",
+          text: "Smoke detectors for offices, corridors and shops. Heat detectors where steam, dust or cooking would cause false alarms.",
+        },
+        {
+          term: "Manual call points",
+          text: "Red break-glass units at exits and along escape routes, so anyone can raise the alarm.",
+        },
+        {
+          term: "Sounders and flashers",
+          text: "Audible and visual warnings that people can notice in every occupied area, including noisy ones.",
+        },
+        {
+          term: "Fire-rated cabling",
+          text: "Cable that keeps the circuit working during a fire, with batteries that run the panel if the power fails.",
+        },
+        {
+          term: "Links to other systems",
+          text: "Signals to sprinklers, kitchen hood suppression, FM-200, lifts and door releases where the approved design needs them.",
+        },
+      ],
+    },
+    {
+      heading: "Addressable or conventional fire alarm?",
+      intro: "The right choice depends on the size and layout of the building and on what Civil Defence approves for it.",
+      layout: "cards",
+      items: [
+        {
+          term: "Conventional",
+          text: "Devices are wired in zones, so the panel shows the area of the alarm but not the exact device. It costs less and often suits a small shop or office.",
+        },
+        {
+          term: "Addressable",
+          text: "Every device has its own address, so the panel shows exactly which detector was activated. Faults are quicker to find, which suits towers, hotels, clinics and large warehouses.",
+        },
+      ],
+    },
+    {
+      heading: "Installation steps, from survey to handover",
+      layout: "steps",
+      items: [
+        {
+          term: "Site survey",
+          text: "We check the layout, the use of each room and any existing system in the building.",
+        },
+        {
+          term: "Design and drawings",
+          text: "Our engineers prepare the detector layout, zoning and shop drawings.",
+        },
+        {
+          term: "Civil Defence approval",
+          text: "We submit the drawings and answer any comments. Installation follows the approved drawings.",
+        },
+        {
+          term: "Wiring and device fitting",
+          text: "Cables go in before the ceiling closes. Detectors, call points, sounders and the panel follow.",
+        },
+        {
+          term: "Testing and commissioning",
+          text: "The panel is programmed, then each device is tested to confirm the right response.",
+        },
+        {
+          term: "Inspection and handover",
+          text: "We attend the Civil Defence inspection, hand over the documents and show your staff how to use the panel.",
+        },
+      ],
+    },
+    {
+      heading: "Fit-outs, upgrades and replacements",
+      intro: "Not every job is a new building. We also work on systems that are already in place:",
+      layout: "checks",
+      items: [
+        { text: "Shop, office, clinic and restaurant fit-outs that connect to the landlord's main fire alarm" },
+        { text: "Moving or adding detectors after new partitions or ceilings change the layout" },
+        { text: "Replacing old panels when spare parts are no longer available" },
+        { text: "Finding the cause of repeated false alarms and panel faults" },
+        { text: "Extending an existing system to a new floor, store or warehouse bay" },
+      ],
+    },
+    {
+      heading: "What affects fire alarm installation cost in Dubai",
+      intro: "We quote after seeing the site or drawings, because these points change the price:",
+      layout: "checks",
+      items: [
+        { text: "Floor area, ceiling height and number of rooms" },
+        { text: "Number of detectors, call points and sounders in the approved design" },
+        { text: "Addressable or conventional system, and the panel brand" },
+        { text: "New wiring, or existing wiring that can be tested and reused" },
+        { text: "Connections to the landlord's panel, sprinklers, lifts or kitchen hood" },
+        { text: "Working hours, such as night work in malls and occupied buildings" },
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: "Who can install a fire alarm system in Dubai?",
+      a: "The work must be done by a company approved by Dubai Civil Defence, using approved equipment and following approved drawings. Ask to see the company's current approval before you sign a contract.",
+    },
+    {
+      q: "How much does fire alarm installation cost in Dubai?",
+      a: "It depends on the size of the site, the number of devices, the type of panel and the condition of any existing wiring. Send us your drawings or book a free site visit, and we will prepare a written quotation.",
+    },
+    {
+      q: "How long does fire alarm installation take?",
+      a: "The time depends on the size of the site, the Civil Defence approval and when the ceiling and electrical work are ready. We give you a schedule with the quotation once we have seen the site.",
+    },
+    {
+      q: "Do I need Civil Defence approval for a shop or office fit-out?",
+      a: "Changes to the layout usually affect the fire alarm, so the revised drawings normally need Civil Defence approval before work starts. We check what your unit needs during the survey.",
+    },
+    {
+      q: "Can you connect to the building's main fire alarm panel?",
+      a: "Yes. In malls and towers the unit normally has to report to the landlord's panel. We coordinate the connection and testing with building management.",
+    },
+    {
+      q: "Can you upgrade an old fire alarm system without replacing everything?",
+      a: "Sometimes. We test the wiring and devices first, then tell you what can stay and what must be replaced. Reuse depends on the condition, compatibility with the new panel and Civil Defence requirements.",
+    },
+    {
+      q: "Does a new fire alarm need maintenance?",
+      a: "Yes. Detectors get dirty and batteries weaken, so the system needs regular testing. We can include it in an annual maintenance contract with quarterly visits.",
+    },
+  ],
+  related: [
+    { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
+    { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+    { label: "Project: Al Manara Pharmacy fire alarm", href: "/projects/al-manara-pharmacy" },
+    { label: "Project: The Grey Restaurant fit-out", href: "/projects/the-grey-restaurant" },
+  ],
+};
+
 const SERVICE_PAGES: ReadonlyMap<string, ServicePageContent> = new Map([
   ["annual-maintenance-contract", AMC],
+  ["fire-alarm-installation", FIRE_ALARM],
 ]);
 
 export function servicePageContent(slug: string): ServicePageContent | null {
@@ -195,11 +346,22 @@ const AMC_POSTS: ReadonlySet<string> = new Set([
   "why-annual-maintenance-contracts-amc-mandatory-uae",
   "why-fire-pumps-fail-and-how-proper-servicing-prevents-it",
   "the-role-and-impact-of-fire-pump-rectification-on-fire-safety-in-uae",
+]);
+
+/** Fire alarm articles that lead to the installation page. */
+const FIRE_ALARM_POSTS: ReadonlySet<string> = new Set([
+  "benefits-of-fire-alarm-system-in-uae",
+  "best-fire-alarm-system-in-uae",
+  "fire-detection-and-notification-system",
+  "new-regulation-fire-alarms-now-mandatory-for-all-uae-homeowners",
+  "protect-your-home-and-business-with-fire-alarms",
+  "uae-fire-alarm-and-fire-fighting-fit-out-services-for-all-properties",
+  "what-is-fire-alarm-system",
   "why-fire-alarm-system-is-important",
 ]);
 
 export function relatedServiceForPost(slug: string): { label: string; href: string } | null {
-  return AMC_POSTS.has(slug)
-    ? { label: AMC.heading, href: "/services/annual-maintenance-contract" }
-    : null;
+  if (AMC_POSTS.has(slug)) return { label: AMC.heading, href: "/services/annual-maintenance-contract" };
+  if (FIRE_ALARM_POSTS.has(slug)) return { label: FIRE_ALARM.heading, href: "/services/fire-alarm-installation" };
+  return null;
 }

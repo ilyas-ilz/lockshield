@@ -21,6 +21,6 @@ const LEGACY_HTML_REDIRECTS: Record<string, string> = {
 export function legacyHtmlTarget(pathname: string): string | null {
   if (!pathname.endsWith(".html")) return null;
   const retired = RETIRED_POSTS[pathname.replace(/^\/blog\//, "").replace(/\.html$/, "")];
-  if (retired && pathname.startsWith("/blog/")) return `/blog/${retired}`;
+  if (retired && pathname.startsWith("/blog/")) return retired;
   return LEGACY_HTML_REDIRECTS[pathname] || pathname.replace(/\.html$/, "") || "/";
 }

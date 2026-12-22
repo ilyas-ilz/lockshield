@@ -8,13 +8,15 @@
 
 const CART_ORIGIN = "https://www.lockshieldcart.com";
 
-/** Twins and test content, permanently redirected to the post that replaces them. */
+/** Twins and test content, permanently redirected to the path that replaces them. */
 export const RETIRED_POSTS: Readonly<Record<string, string>> = {
-  "co2-fire-extinguisher-supplier-in-uae-2": "co2-fire-extinguisher-supplier-in-uae",
-  "emergency-light-supplier-2": "emergency-light-supplier",
-  "fire-alarm-smoke-detector-supplier-in-uae-2": "fire-alarm-smoke-detector-supplier-in-uae",
-  "fire-alarm-sounders-2": "fire-alarm-sounders",
-  test: "fire-protection-companies-in-dubai",
+  "co2-fire-extinguisher-supplier-in-uae-2": "/blog/co2-fire-extinguisher-supplier-in-uae",
+  "emergency-light-supplier-2": "/blog/emergency-light-supplier",
+  "fire-alarm-smoke-detector-supplier-in-uae-2": "/blog/fire-alarm-smoke-detector-supplier-in-uae",
+  "fire-alarm-sounders-2": "/blog/fire-alarm-sounders",
+  // Under 120 words on the exact topic of the service page, so it only competed with it.
+  "fire-alarm-system-installation": "/services/fire-alarm-installation",
+  test: "/blog/fire-protection-companies-in-dubai",
 };
 
 /**
@@ -68,7 +70,7 @@ export function shopCanonical(slug: string): string | null {
 export function retiredPostRedirects() {
   return Object.entries(RETIRED_POSTS).map(([from, to]) => ({
     source: `/blog/${from}`,
-    destination: `/blog/${to}`,
+    destination: to,
     statusCode: 301 as const,
   }));
 }

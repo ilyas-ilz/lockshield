@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "seed": "tsx src/scripts/seed.ts",
+    "add:services": "tsx src/scripts/add-services.ts",
     "import:blog": "tsx src/scripts/import-legacy-blog.ts",
     "doctor": "tsx src/scripts/doctor.ts",
     "fix:seo": "tsx src/scripts/fix-seo-lengths.ts",

@@ -10,7 +10,7 @@ import {
 describe("blog ownership", () => {
   it("never redirects to a post that is itself retired", () => {
     for (const target of Object.values(RETIRED_POSTS)) {
-      expect(RETIRED_POSTS).not.toHaveProperty(target);
+      expect(RETIRED_POSTS).not.toHaveProperty([target.replace("/blog/", "")]);
     }
   });
 
