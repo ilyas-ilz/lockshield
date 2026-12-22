@@ -80,6 +80,12 @@ export async function generateMetadata(): Promise<Metadata> {
         ? { images: [{ url: defaultSeo.ogImage.trim(), alt: title }] }
         : {}),
     },
+    // Google Search Console ownership proof for info@lockshield.ae
+    // (URL-prefix property https://www.lockshield.ae/, added 22 Dec 2026).
+    // Keep this tag permanently: removing it can un-verify the property.
+    verification: {
+      google: "mQJEgowfhjhm0kIz-vf5ZoJQScEGkG5AzXxJq4o8s4I",
+    },
     icons: {
       icon: "/assets/images/favicon-32x32.png",
       apple: "/assets/images/logo-shield.png",
