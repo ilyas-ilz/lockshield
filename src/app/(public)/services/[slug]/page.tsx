@@ -8,12 +8,15 @@ import { getEnv } from "@/lib/env";
 import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildServiceSchema,
   serializeJsonLd,
 } from "@/lib/seo/jsonld";
 import { BlockRenderer } from "@/components/frontend/BlockRenderer";
 import { QuickQuoteForm } from "@/components/frontend/QuickQuoteForm";
 import { Reveal } from "@/components/frontend/Reveal";
+import { ServiceContent } from "@/components/frontend/ServiceContent";
+import { servicePageContent } from "@/content/service-pages";
 
 // Content is editable from the admin, so pages must not be frozen at build
 // time. Revalidate every 5 minutes.
@@ -111,15 +114,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const service = await getPublishedService(slug).catch(() => null);
   const seo = service?.seo;
+  const content = servicePageContent(slug);
 
   const baseTitle = service?.title || SERVICE_FALLBACKS[slug]?.title || "Service Details";
   // Admin SEO title wins. Otherwise add the location buyers search with —
   // "Annual Maintenance Contract (AMC)" alone never matches "AMC Dubai".
   const title =
     seo?.title?.trim() ||
+    content?.seoTitle ||
     (/dubai|uae/i.test(baseTitle) ? baseTitle : `${baseTitle} in Dubai, UAE`);
   const desc =
     seo?.description?.trim() ||
+    content?.seoDescription ||
     service?.summary ||
     SERVICE_FALLBACKS[slug]?.summary ||
     "Fire protection service by Lock Shield UAE";
@@ -170,6 +176,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const summary = service?.summary || fallback?.summary;
   const details = fallback?.details || [];
   const blocks = service?.blocks || [];
+  const content = servicePageContent(slug);
 
   // Service + Breadcrumb JSON-LD: the builders existed but service pages
   // never emitted them, so only blog posts carried structured data.
@@ -183,7 +190,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   }
   const jsonLdService = buildServiceSchema({
     name: title,
-    description: service?.seo?.description?.trim() || summary || "",
+    description: service?.seo?.description?.trim() || content?.seoDescription || summary || "",
     url: `${siteUrl}/services/${slug}`,
     providerName,
     providerId: `${siteUrl}/#organization`,
@@ -204,6 +211,16 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdBreadcrumb) }}
       />
+      {content && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(
+              buildFaqSchema(content.faqs.map(({ q, a }) => ({ question: q, answer: a }))),
+            ),
+          }}
+        />
+      )}
       {/* Header */}
       <section className="relative overflow-hidden bg-ink pb-12 pt-28 text-white sm:pb-16 sm:pt-32 lg:pt-36">
         <div className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-10" />
@@ -223,7 +240,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="max-w-3xl">
             <span className="eyebrow">Civil Defence Certified</span>
             <h1 className="font-tech mt-2 text-[clamp(1.9rem,6vw,3.2rem)] font-bold uppercase leading-[1.05] tracking-tight text-white">
-              {title}
+              {content?.heading ?? title}
             </h1>
             <p className="mt-4 text-sm font-light leading-relaxed text-white/75 sm:text-base">{summary}</p>
           </div>
@@ -242,29 +259,32 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </Reveal>
               )}
 
-              {/* Overview & Key Highlights */}
-              <Reveal delayMs={80} className="space-y-6">
-                <h2 className="font-tech text-xl font-bold uppercase tracking-tight text-navy-900 sm:text-3xl">
-                  Engineering Standards &amp; Capabilities
-                </h2>
-                <p className="text-sm leading-relaxed text-ink/65 sm:text-base">
-                  Lock Shield delivers certified implementation for {title} conforming strictly to
-                  Dubai Civil Defence (DCD) regulations, UAE Fire and Life Safety Codes of Practice,
-                  and NFPA guidelines. Our licensed engineers carry out full system lifecycle
-                  management.
-                </p>
+              {content ? (
+                <ServiceContent content={content} />
+              ) : (
+                <Reveal delayMs={80} className="space-y-6 [clip-path:none]!">
+                  <h2 className="font-tech text-xl font-bold uppercase tracking-tight text-navy-900 sm:text-3xl">
+                    Engineering Standards &amp; Capabilities
+                  </h2>
+                  <p className="text-sm leading-relaxed text-ink/65 sm:text-base">
+                    Lock Shield delivers certified implementation for {title} conforming strictly to
+                    Dubai Civil Defence (DCD) regulations, UAE Fire and Life Safety Codes of Practice,
+                    and NFPA guidelines. Our licensed engineers carry out full system lifecycle
+                    management.
+                  </p>
 
-                {details.length > 0 && (
-                  <div className="space-y-3 pt-2">
-                    {details.map((detail, idx) => (
-                      <div key={idx} className="flex items-start gap-3.5">
-                        <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand-500" />
-                        <span className="text-sm leading-relaxed text-ink/72 sm:text-base">{detail}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </Reveal>
+                  {details.length > 0 && (
+                    <div className="space-y-3 pt-2">
+                      {details.map((detail, idx) => (
+                        <div key={idx} className="flex items-start gap-3.5">
+                          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand-500" />
+                          <span className="text-sm leading-relaxed text-ink/72 sm:text-base">{detail}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </Reveal>
+              )}
 
               {/* Dynamic Block Rendering if configured in admin */}
               {blocks.length > 0 && <BlockRenderer blocks={blocks} />}
@@ -304,9 +324,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                         <li key={sSlug}>
                           <Link
                             href={`/services/${sSlug}`}
-                            className="group flex min-h-11 items-center justify-between rounded-xl p-2.5 font-medium text-ink/75 transition-colors hover:bg-white hover:text-brand-500"
+                            className="group flex min-h-11 items-center justify-between gap-3 rounded-xl p-2.5 font-medium text-ink/75 transition-colors hover:bg-white hover:text-brand-500"
                           >
-                            <span className="truncate">{sData.title}</span>
+                            <span>{sData.title}</span>
                             <ArrowRight className="size-3.5 shrink-0 text-ink/35 transition-all group-hover:translate-x-0.5 group-hover:text-brand-500" />
                           </Link>
                         </li>

@@ -13,6 +13,7 @@ import { sanitizeRichHtml } from "@/lib/sanitize-html";
 import { buildArticleSchema, buildBreadcrumbSchema, serializeJsonLd } from "@/lib/seo/jsonld";
 import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
 import { shopCanonical } from "@/lib/seo/blog-ownership";
+import { relatedServiceForPost } from "@/content/service-pages";
 
 // Content is editable from the admin, so pages must not be frozen at build
 // time. Revalidate every 5 minutes.
@@ -90,6 +91,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
+  const relatedService = relatedServiceForPost(slug);
   const siteUrl = getEnv().SITE_URL;
   // Posts saved without a cover get the branded default, so the page,
   // social previews and Article rich results never go image-less.
@@ -204,6 +206,16 @@ export default async function BlogPostPage({ params }: PageProps) {
               <p>Content for this article is being finalized.</p>
             )}
           </Reveal>
+
+          {relatedService && (
+            <p className="mt-10 border-l-4 border-brand-500 pl-5 text-base text-ink/80">
+              Need this done for your building? See our{" "}
+              <Link href={relatedService.href} className="font-semibold text-brand-500 underline">
+                {relatedService.label}
+              </Link>{" "}
+              service.
+            </p>
+          )}
 
           {/* Bottom Navigation */}
           <div className="mt-14 flex flex-col items-start gap-4 border-t border-[var(--marketing-line)] pt-8 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">

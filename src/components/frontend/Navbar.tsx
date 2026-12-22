@@ -160,7 +160,7 @@ export function Navbar({ phone = "+971 4 272 7333", siteName = "Lock Shield", so
                 <span className="font-tech truncate text-base font-bold uppercase leading-none tracking-tight text-ink sm:text-xl">
                   {siteName}
                 </span>
-                <span className="mt-1 hidden text-[10px] font-medium uppercase leading-tight tracking-wider text-navy/75 sm:inline">
+                <span className="mt-1 hidden text-[10px] font-medium uppercase leading-tight tracking-wider text-navy/75 sm:inline lg:hidden xl:inline">
                   Firefighting &amp; Safety Equipment Installation LLC
                 </span>
               </div>

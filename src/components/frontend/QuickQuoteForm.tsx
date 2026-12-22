@@ -61,9 +61,12 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
   };
 
   return (
-    <div className="rounded-3xl border border-gray-100 bg-white p-4 sm:p-10 shadow-2xl shadow-gray-200/50">
+    // Sized by its own width, not the viewport: the same form sits in a narrow
+    // sidebar on service pages and a wide column on /contact.
+    <div className="@container">
+    <div className="rounded-3xl border border-gray-100 bg-white p-4 @xs:p-6 @md:p-10 shadow-2xl shadow-gray-200/50">
       <div className="flex items-center gap-2.5 mb-6">
-        <div className="size-10 rounded-xl bg-[#e01b24]/10 text-[#e01b24] flex items-center justify-center">
+        <div className="size-10 shrink-0 rounded-xl bg-[#e01b24]/10 text-[#e01b24] flex items-center justify-center">
           <ShieldCheck className="size-5" />
         </div>
         <div>
@@ -95,7 +98,7 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-gray-700 mb-1">
               Your Name <span className="text-[#e01b24]">*</span>
@@ -124,7 +127,7 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address</label>
             <input
@@ -148,7 +151,7 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
         <div>
           <label className="block text-xs font-semibold text-gray-700 mb-1">Location / Project Notes</label>
           <textarea
-            rows={2}
+            rows={3}
             placeholder="e.g. Warehouse in Al Quoz, restaurant kitchen fitout, or building AMC..."
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -159,7 +162,7 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#e01b24] py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#e01b24]/20 hover:bg-[#b3121a] active:scale-95 disabled:opacity-60 transition-all cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e01b24] px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#e01b24]/20 hover:bg-[#b3121a] active:scale-95 disabled:opacity-60 transition-all cursor-pointer"
         >
           {submitting ? (
             <>
@@ -168,12 +171,13 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
             </>
           ) : (
             <>
-              <Send className="size-4" />
+              <Send className="size-4 shrink-0" />
               Submit Free Quote Request
             </>
           )}
         </button>
       </form>
+    </div>
     </div>
   );
 }
