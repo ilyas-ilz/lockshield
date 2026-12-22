@@ -710,6 +710,77 @@ const KITCHEN: ServicePageContent = {
   ],
 };
 
+const PRODUCTS: ServicePageContent = {
+  heading: "Fire System Products Supply in Dubai & UAE",
+  seoTitle: "Fire Equipment Supplier Dubai, UAE",
+  seoDescription:
+    "Certified fire equipment supply in Dubai and the UAE: alarm panels, detectors, extinguishers, hose reels, valves and emergency lights.",
+  answer:
+    "Lock Shield supplies certified fire fighting and fire alarm equipment across Dubai, Abu Dhabi, Sharjah and all other emirates: UL listed and FM approved alarm panels and detectors, fire extinguishers, hose reels, landing valves, sprinkler heads, emergency and exit lights, and central battery systems. Supply can include installation, testing and Civil Defence documentation, so equipment arrives compliant, not just delivered.",
+  sections: [
+    {
+      heading: "Equipment we supply",
+      layout: "cards",
+      items: [
+        { term: "Fire alarm panels and devices", text: "UL listed and FM approved conventional and addressable panels, optical smoke and heat detectors, manual call points, sounders and beacons." },
+        { term: "Fire extinguishers", text: "CO2, dry chemical powder, foam, water and wet chemical extinguishers, plus wall brackets, cabinets and signage." },
+        { term: "Hose reels and landing valves", text: "Fire hose reels, landing valves, breeching inlets, fire hoses, hydrants and cabinets for building fire fighting systems." },
+        { term: "Sprinkler system parts", text: "Sprinkler heads (pendent, upright and sidewall), valves, flow switches, gauges and fire rated cables." },
+        { term: "Emergency and exit lighting", text: "Certified emergency lights, exit signs and central battery systems for escape routes." },
+        { term: "Suppression system parts", text: "FM-200 and kitchen suppression cylinders, nozzles, fusible links, release controls and detection for special hazard systems." },
+      ],
+    },
+    {
+      heading: "Supply with compliance, not just delivery",
+      layout: "steps",
+      items: [
+        { term: "Requirement review", text: "Send your BOQ, approved drawings or equipment list. We check compatibility with your existing systems before quoting." },
+        { term: "Certified sourcing", text: "Genuine equipment from approved manufacturers, with certificates and datasheets for consultant and Civil Defence approval." },
+        { term: "Delivery across the UAE", text: "Delivery to site in Dubai and other emirates, scheduled around your project programme." },
+        { term: "Installation and testing", text: "Optional installation, testing and commissioning by our own engineers, so supplied equipment is proven working." },
+        { term: "Documentation and AMC", text: "Test certificates and as-built records for handover, with annual maintenance available from day one." },
+      ],
+    },
+    {
+      heading: "Who we supply",
+      layout: "checks",
+      items: [
+        { text: "Fit-out and MEP contractors who need certified equipment fast" },
+        { text: "Facility management companies maintaining multiple buildings" },
+        { text: "Hotels, restaurants, hospitals, schools and retail operators" },
+        { text: "Warehouse and factory owners replacing failed or expired equipment" },
+        { text: "Building owners upgrading systems after a Civil Defence inspection" },
+      ],
+    },
+    {
+      heading: "What affects equipment prices",
+      layout: "checks",
+      items: [
+        { text: "Brand and certification required by the consultant or Civil Defence approval" },
+        { text: "Quantity and whether it is a project order or urgent replacement" },
+        { text: "Compatibility with existing panels and systems on site" },
+        { text: "Delivery location and whether installation/testing is included" },
+        { text: "Warranty and maintenance requirements" },
+      ],
+    },
+  ],
+  faqs: [
+    { q: "Do you supply equipment without installation?", a: "Yes. Supply-only orders are welcome for contractors and facility teams with their own installers. We still provide certificates and datasheets, and can test and commission equipment installed by others." },
+    { q: "Is your equipment Civil Defence approved?", a: "We supply certified equipment from approved manufacturers, selected to match your approved drawings and consultant requirements. Share the approval documents and we will match the specification exactly." },
+    { q: "Can you match equipment to our existing fire alarm panel?", a: "Usually yes. Tell us the panel brand and model and the devices you need; addressable devices must be protocol-compatible, and we confirm that before quoting so nothing arrives unusable." },
+    { q: "Do you keep stock in Dubai?", a: "Common items such as extinguishers, detectors, call points, hose reels and emergency lights are stocked or available at short notice. Project quantities are scheduled with the manufacturer. Ask us for current availability with your list." },
+    { q: "Can we buy extinguishers and have them serviced by you?", a: "Yes. Supplied extinguishers can be added to our refilling and maintenance programme, with service tags and records from the first day." },
+    { q: "Do you deliver outside Dubai?", a: "Yes, across Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Delivery cost and timing depend on order size and location and are confirmed in the quotation." },
+    { q: "How do we get a quotation?", a: "Send your equipment list, BOQ or approved drawings through the quote form, WhatsApp or email. We reply with a written quotation including brand, certification and delivery terms." },
+  ],
+  related: [
+    { label: "Fire extinguisher refilling and testing", href: "/services/fire-extinguisher-refilling" },
+    { label: "Fire alarm installation", href: "/services/fire-alarm-installation" },
+    { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
+    { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+  ],
+};
+
 const SERVICE_PAGES: ReadonlyMap<string, ServicePageContent> = new Map([
   ["annual-maintenance-contract", AMC],
   ["fire-alarm-installation", FIRE_ALARM],
@@ -717,6 +788,7 @@ const SERVICE_PAGES: ReadonlyMap<string, ServicePageContent> = new Map([
   ["fire-extinguisher-refilling", EXTINGUISHER],
   ["designing-drawing-civil-defence-approval", DCD_APPROVAL],
   ["kitchen-fire-suppression-systems", KITCHEN],
+  ["fire-system-products-supply", PRODUCTS],
 ]);
 
 export function servicePageContent(slug: string): ServicePageContent | null {

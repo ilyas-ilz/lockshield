@@ -6,6 +6,7 @@ import { Navbar } from "@/components/frontend/Navbar";
 import { Footer } from "@/components/frontend/Footer";
 import { SmoothScroll } from "@/components/frontend/SmoothScroll";
 import { ChromeEffects } from "@/components/frontend/ChromeEffects";
+import { AnalyticsEvents } from "@/components/frontend/AnalyticsEvents";
 
 // Admin-entered IDs are interpolated into script URLs/inline config, so
 // only accept the canonical shapes — anything else is ignored rather than
@@ -61,6 +62,7 @@ export default async function PublicLayout({ children }: { children: React.React
           </Script>
         </>
       )}
+      <AnalyticsEvents />
       <SmoothScroll />
       <ChromeEffects whatsapp={whatsapp} />
       <Navbar phone={phone} siteName={settingsData.siteName} socials={settingsData.socials} />

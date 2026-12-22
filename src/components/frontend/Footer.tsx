@@ -150,6 +150,10 @@ export function Footer({ settings }: { settings: Partial<ISettings> }) {
             © {currentYear} {settings.legalName || "LOCK SHIELD Firefighting and Safety Equipment Installation LLC"}. All
             rights reserved.
           </p>
+          <p className="mt-1 flex gap-4">
+            <Link href="/privacy" className="transition-colors hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="transition-colors hover:text-white">Terms of Use</Link>
+          </p>
         </div>
       </div>
     </footer>

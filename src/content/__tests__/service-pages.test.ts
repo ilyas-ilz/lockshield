@@ -9,6 +9,7 @@ describe("service page content", () => {
     "fire-extinguisher-refilling",
     "designing-drawing-civil-defence-approval",
     "kitchen-fire-suppression-systems",
+    "fire-system-products-supply",
   ])(
     "%s fits search result limits once the brand suffix is added",
     (slug) => {
@@ -19,7 +20,8 @@ describe("service page content", () => {
   );
 
   it("has no content for other slugs, including inherited object keys", () => {
-    expect(servicePageContent("fire-system-products-supply")).toBeNull();
+    expect(servicePageContent("unknown-service")).toBeNull();
+    expect(servicePageContent("fire-system-products-supply")?.heading).toContain("Products Supply");
     expect(servicePageContent("fire-extinguisher-refilling")?.heading).toContain("Refilling");
     expect(servicePageContent("constructor")).toBeNull();
   });

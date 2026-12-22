@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ServiceSelect } from "./ServiceSelect";
 import { QuoteSuccessMessage, SubmissionSuccessDialog } from "./SubmissionSuccessDialog";
 import { QUOTE_NEXT_STEPS } from "./success-copy";
+import { trackEvent } from "@/lib/analytics";
 
 interface QuickQuoteFormProps {
   /** Preselects the service dropdown, e.g. the service page this form sits on. */
@@ -51,6 +52,7 @@ export function QuickQuoteForm({ defaultService = "" }: QuickQuoteFormProps) {
 
       if (!res.ok) throw new Error("Submission failed");
 
+      trackEvent("generate_lead", { form: "quick_quote" });
       setSubmitted({ name: form.name, phone: form.phone });
       setForm(emptyForm);
     } catch {

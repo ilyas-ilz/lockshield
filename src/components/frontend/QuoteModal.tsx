@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ServiceSelect } from "./ServiceSelect";
 import { QuoteSuccessMessage, SubmissionSuccessDialog } from "./SubmissionSuccessDialog";
 import { QUOTE_NEXT_STEPS } from "./success-copy";
+import { trackEvent } from "@/lib/analytics";
 
 export interface QuoteModalProps {
   open: boolean;
@@ -72,6 +73,7 @@ export function QuoteModal({ open, onOpenChange, defaultService }: QuoteModalPro
 
       // Swap the form popup for the success popup straight away (this
       // component stays mounted, so the success dialog outlives the form one).
+      trackEvent("generate_lead", { form: "quote_modal" });
       setSubmitted({ name: formData.name, phone: formData.phone });
       onOpenChange(false);
       setFormData({
