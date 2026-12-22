@@ -12,6 +12,7 @@ import { defaultBlogCover } from "@/lib/default-images";
 import { sanitizeRichHtml } from "@/lib/sanitize-html";
 import { buildArticleSchema, buildBreadcrumbSchema, serializeJsonLd } from "@/lib/seo/jsonld";
 import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
+import { shopCanonical } from "@/lib/seo/blog-ownership";
 
 // Content is editable from the admin, so pages must not be frozen at build
 // time. Revalidate every 5 minutes.
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? { keywords: [post.seo.focusKeyword.trim()] }
       : {}),
     ...(post.seo?.noindex ? { robots: { index: false, follow: false } } : {}),
-    alternates: { canonical: post.seo?.canonical?.trim() || "./" },
+    alternates: { canonical: post.seo?.canonical?.trim() || shopCanonical(slug) || "./" },
     openGraph: {
       ...DEFAULT_OPEN_GRAPH,
       type: "article",

@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/db";
 import { Post, Service, Project } from "@/models";
 import { getSettings } from "@/lib/settings";
 import { getEnv } from "@/lib/env";
+import { NON_CANONICAL_POST_SLUGS } from "@/lib/seo/blog-ownership";
 
 // WHY llms.txt (an emerging convention, not yet a web standard): AI answer
 // engines (ChatGPT, Perplexity, Google AI Overviews) increasingly fetch
@@ -32,7 +33,7 @@ export async function GET() {
     [services, projects, posts] = await Promise.all([
       Service.find({ status: "published" }).select("title summary slug").sort({ order: 1 }).lean() as Promise<ContentDoc[]>,
       Project.find({ publishStatus: "published" }).select("title client sector emirate slug").sort({ order: 1 }).limit(20).lean() as Promise<ContentDoc[]>,
-      Post.find({ status: "published" }).select("title excerpt slug").sort({ publishedAt: -1 }).limit(20).lean() as Promise<ContentDoc[]>,
+      Post.find({ status: "published", slug: { $nin: NON_CANONICAL_POST_SLUGS } }).select("title excerpt slug").sort({ publishedAt: -1 }).limit(20).lean() as Promise<ContentDoc[]>,
     ]);
   } catch {
     void 0;

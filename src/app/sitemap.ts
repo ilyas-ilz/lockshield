@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { connectDB } from "@/lib/db";
 import { Post, Service, Project } from "@/models";
 import { getEnv } from "@/lib/env";
+import { NON_CANONICAL_POST_SLUGS } from "@/lib/seo/blog-ownership";
 
 // WHY this fixes the real gap found on the legacy site: sitemap.xml there
 // hand-lists 12 URLs while 40+ blog posts exist unlisted. This route
@@ -35,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // seo.noindex documents stay out: advertising a noindex URL in the
     // sitemap sends Google contradictory signals.
     [posts, services, projects] = await Promise.all([
-      Post.find({ status: "published", "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
+      Post.find({ status: "published", slug: { $nin: NON_CANONICAL_POST_SLUGS }, "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
       Service.find({ status: "published", "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
       Project.find({ publishStatus: "published", "seo.noindex": { $ne: true } }).select("slug updatedAt").lean() as Promise<SlugDoc[]>,
     ]);

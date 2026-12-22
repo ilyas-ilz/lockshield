@@ -5,6 +5,7 @@ import { getSettings } from "./settings";
 import { PUBLIC_PAGE_SIZE, parsePage, totalPagesFor } from "./public-listing";
 import { publicTag, SETTINGS_TAG } from "./revalidate";
 import { defaultBlogCover } from "./default-images";
+import { RETIRED_POST_SLUGS } from "./seo/blog-ownership";
 import { Post, Project, Service } from "@/models";
 import type { ISettings } from "@/models/Settings";
 
@@ -40,7 +41,7 @@ export const getPublicSettings = cache(
 export const loadBlogListing = unstable_cache(
   async (requestedPage: number) => {
     await connectDB();
-    const filter = { status: "published" };
+    const filter = { status: "published", slug: { $nin: RETIRED_POST_SLUGS } };
     const total = await Post.countDocuments(filter);
     const totalPages = totalPagesFor(total, PUBLIC_PAGE_SIZE);
     const page = parsePage(String(requestedPage), totalPages);
@@ -211,7 +212,11 @@ async function slugsOf(
 }
 
 export const publishedPostSlugs = () =>
-  slugsOf(() => Post.find({ status: "published" }).select("slug").lean());
+  slugsOf(() =>
+    Post.find({ status: "published", slug: { $nin: RETIRED_POST_SLUGS } })
+      .select("slug")
+      .lean(),
+  );
 export const publishedProjectSlugs = () =>
   slugsOf(() =>
     Project.find({ publishStatus: "published" }).select("slug").lean(),

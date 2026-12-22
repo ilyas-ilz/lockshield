@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { nonCanonicalHostNoindex } from "./src/lib/seo/host-noindex";
+import { retiredPostRedirects } from "./src/lib/seo/blog-ownership";
 
 // Public domain of the R2 bucket (R2_PUBLIC_URL, e.g. https://cdn.lockshield.ae
 // or https://pub-<hash>.r2.dev). Read at build time, so on Vercel it must be
@@ -64,6 +65,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       ...(mediaCdnHost ? [{ protocol: "https" as const, hostname: mediaCdnHost }] : []),
     ],
+  },
+  async redirects() {
+    return retiredPostRedirects();
   },
   async headers() {
     return [

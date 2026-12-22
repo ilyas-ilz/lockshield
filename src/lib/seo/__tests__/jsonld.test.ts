@@ -30,10 +30,9 @@ describe("buildLocalBusinessSchema", () => {
     expect(buildLocalBusinessSchema(ORG)["@id"]).toBe("https://lockshield.ae/#organization");
   });
 
-  it("de-duplicates sameAs when a URL is both a social and a partner link", () => {
+  it("keeps the partner shop out of sameAs even when it is also listed as a social", () => {
     expect(buildLocalBusinessSchema(ORG).sameAs).toEqual([
       "https://www.linkedin.com/company/lockshield",
-      "https://www.lockshieldcart.com",
     ]);
   });
 });

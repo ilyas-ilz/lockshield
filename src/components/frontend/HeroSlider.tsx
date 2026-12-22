@@ -17,7 +17,7 @@ const SLIDES = [
   "/assets/images/banner-4.webp",
 ];
 
-const HEADLINE_LINES = ["Complete", "Fire Protection", "Solutions", "You Can Trust"];
+const HEADLINE_LINES = ["Fire Fighting", "& Fire Safety", "Company in", "Dubai, UAE"];
 
 const DURATION_MS = 5500;
 
@@ -132,14 +132,18 @@ export function HeroSlider() {
             {/* Main Headline - legacy line-mask reveal, plays once on load */}
             <h1 className="font-tech text-[clamp(2.1rem,9vw,4.6rem)] font-bold uppercase leading-[0.98] tracking-tight text-white xl:text-7xl">
               {HEADLINE_LINES.map((line, i) => (
-                <span key={line} className="hero-line">
-                  <span
-                    className={i === 3 ? "text-brand-500" : "text-white"}
-                    style={{ animationDelay: `${i * 0.12}s` }}
-                  >
-                    {line}
-                  </span>
-                </span>
+                // The trailing space separates the lines for crawlers and
+                // screen readers, which otherwise read "FightingFire".
+                <React.Fragment key={line}>
+                  <span className="hero-line">
+                    <span
+                      className={i === 3 ? "text-brand-500" : "text-white"}
+                      style={{ animationDelay: `${i * 0.12}s` }}
+                    >
+                      {line}
+                    </span>
+                  </span>{" "}
+                </React.Fragment>
               ))}
             </h1>
 

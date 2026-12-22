@@ -1,3 +1,5 @@
+import { RETIRED_POSTS } from "./seo/blog-ownership";
+
 // Old static-site URLs -> their new homes. Pure and Edge-safe (middleware.ts).
 const LEGACY_HTML_REDIRECTS: Record<string, string> = {
   "/index.html": "/",
@@ -18,5 +20,7 @@ const LEGACY_HTML_REDIRECTS: Record<string, string> = {
 /** Where a legacy `.html` path now lives, or null when the path isn't one. */
 export function legacyHtmlTarget(pathname: string): string | null {
   if (!pathname.endsWith(".html")) return null;
+  const retired = RETIRED_POSTS[pathname.replace(/^\/blog\//, "").replace(/\.html$/, "")];
+  if (retired && pathname.startsWith("/blog/")) return `/blog/${retired}`;
   return LEGACY_HTML_REDIRECTS[pathname] || pathname.replace(/\.html$/, "") || "/";
 }

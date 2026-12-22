@@ -27,8 +27,18 @@ export interface OrgInput {
   partnerLinks: { url: string }[];
 }
 
-/** LocalBusiness + Organization, site-wide. `sameAs` includes social profiles AND the cart partner domain — this is the real, crawlable backlink signal (see Settings.partnerLinks doc comment). */
+/** Hostname without "www.", or the raw text when it isn't a URL. */
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+/** LocalBusiness + Organization, site-wide. `sameAs` means "this is the same entity", so partner links (the lockshieldcart.com shop) are filtered out even when admin also lists them as a social: the shop is a separate site, linked from the footer instead. */
 export function buildLocalBusinessSchema(org: OrgInput) {
+  const partnerHosts = new Set(org.partnerLinks.map((p) => hostOf(p.url)));
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -59,13 +69,9 @@ export function buildLocalBusinessSchema(org: OrgInput) {
       : {}),
     ...(org.openingHours?.length ? { openingHours: org.openingHours } : {}),
     areaServed: "AE",
-    // Set: the cart domain is entered as both a social and a partner link in Settings.
-    sameAs: [
-      ...new Set([
-        ...org.socials.map((s) => s.url),
-        ...org.partnerLinks.map((p) => p.url),
-      ]),
-    ],
+    sameAs: [...new Set(org.socials.map((s) => s.url))].filter(
+      (url) => !partnerHosts.has(hostOf(url)),
+    ),
   };
 }
 

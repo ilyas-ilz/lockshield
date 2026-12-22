@@ -20,6 +20,6 @@ describe("findSettingsField", () => {
   });
 
   it("returns null for paths with no field on the form", () => {
-    expect(findSettingsField("address.geo.lat")).toBeNull();
+    expect(findSettingsField("address.geo.altitude")).toBeNull();
   });
 });
