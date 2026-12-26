@@ -181,7 +181,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const title = service?.title || fallback?.title || "";
   const summary = service?.summary || fallback?.summary;
   const details = fallback?.details || [];
-  const blocks = service?.blocks || [];
+  // Defensive: a malformed blocks value (string/object from a manual DB
+  // edit) must render as no blocks, never crash the page.
+  const blocks = Array.isArray(service?.blocks) ? service.blocks : [];
   const content = servicePageContent(slug);
 
   // Service + Breadcrumb JSON-LD: the builders existed but service pages

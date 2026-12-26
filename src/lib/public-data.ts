@@ -28,9 +28,19 @@ export const getPublicSettings = cache(
   unstable_cache(
     async (): Promise<ISettings> => {
       const doc = await getSettings();
-      return JSON.parse(
-        JSON.stringify(doc.toObject ? doc.toObject() : doc),
-      ) as ISettings;
+      // Safe parse: an empty/undefined serialization (missing Settings doc,
+      // corrupted cache entry) must not 500 every public page with
+      // "Unexpected end of JSON input" - fall back to empty settings and
+      // let callers use their hardcoded defaults.
+      const serialized = JSON.stringify(
+        doc?.toObject ? doc.toObject() : doc,
+      );
+      if (!serialized) return {} as ISettings;
+      try {
+        return JSON.parse(serialized) as ISettings;
+      } catch {
+        return {} as ISettings;
+      }
     },
     ["public-settings"],
     { tags: [SETTINGS_TAG], revalidate: DATA_TTL },
