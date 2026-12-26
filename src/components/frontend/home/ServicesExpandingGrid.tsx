@@ -32,14 +32,16 @@ const DesktopCard = React.memo(function DesktopCard({
   isActive,
   dimmed,
   registerRef,
-  onActivate,
+  onPointerMove,
+  onFocusActivate,
   onTap,
 }: {
   service: ExpandingService;
   isActive: boolean;
   dimmed: boolean;
   registerRef: (el: HTMLAnchorElement | null) => void;
-  onActivate: () => void;
+  onPointerMove: (e: React.MouseEvent) => void;
+  onFocusActivate: () => void;
   onTap: (e: React.MouseEvent) => void;
 }) {
   const Icon = serviceIcon(service.slug);
@@ -48,8 +50,8 @@ const DesktopCard = React.memo(function DesktopCard({
       href={`/services/${service.slug}`}
       role="listitem"
       ref={registerRef}
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
+      onMouseMove={onPointerMove}
+      onFocus={onFocusActivate}
       onClick={onTap}
       aria-label={`${service.title} — view service`}
       className={cn(
@@ -63,16 +65,22 @@ const DesktopCard = React.memo(function DesktopCard({
         flexBasis: 0,
         flexShrink: 1,
         opacity: dimmed ? 0.9 : 1,
-        transition: "opacity 0.4s ease, border-color 0.4s ease, box-shadow 0.5s ease",
+        // No box-shadow transition: animating a 70px blur shadow while
+        // flex-grow resizes the card forces full repaint every frame and
+        // was the main hover stutter. Shadow swaps instantly instead.
+        transition: "opacity 0.4s ease, border-color 0.4s ease",
       }}
     >
       {/* Image — transform-only settle, GPU promoted */}
-      <span className="absolute inset-0 block overflow-hidden" aria-hidden>
+      <span className="absolute inset-0 block overflow-hidden bg-gradient-to-t from-[#0b1020] to-navy" aria-hidden>
         <Image
           src={serviceImage(service.slug)}
           alt=""
           aria-hidden
           fill
+          decoding="async"
+          loading="eager"
+          fetchPriority="low"
           sizes="(min-width: 1280px) 30vw, 25vw"
           className={cn(
             "object-cover object-center will-change-transform [transform:translateZ(0)] transition-transform duration-[1200ms] ease-out",
@@ -163,9 +171,42 @@ export function ServicesExpandingGrid({ services }: { services: ExpandingService
   const cardRefs = React.useRef<Array<HTMLAnchorElement | null>>([]);
   const activeRef = React.useRef<number | null>(null);
   const reduced = React.useRef(false);
+  const mountedAt = React.useRef(0);
+  // Scroll-aware hover: scrolling slides cards under a stationary cursor,
+  // firing mouseenter/mousemove with no real pointer movement — the card
+  // expanded and neighbours compressed = the scroll flinch. Track the
+  // scrolling window (scroll/wheel + 200ms settle) and the last real
+  // pointer position; activation requires actual pointer movement while
+  // not scrolling (see handlePointerMove).
+  const scrollingRef = React.useRef(false);
+  const scrollSettleTimer = React.useRef<number | undefined>(undefined);
+  const lastPointer = React.useRef<{ x: number; y: number } | null>(null);
+  const desktopRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
+    mountedAt.current = performance.now();
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const markScrolling = () => {
+      scrollingRef.current = true;
+      window.clearTimeout(scrollSettleTimer.current);
+      scrollSettleTimer.current = window.setTimeout(() => {
+        scrollingRef.current = false;
+      }, 200);
+    };
+    window.addEventListener("scroll", markScrolling, { passive: true });
+    window.addEventListener("wheel", markScrolling, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", markScrolling);
+      window.removeEventListener("wheel", markScrolling);
+      window.clearTimeout(scrollSettleTimer.current);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    // Hover tween timing must not depend on SmoothScroll having run
+    // (it is skipped on touch-only devices): default GSAP lag smoothing
+    // makes the flex tween jump after any dropped frame.
+    gsap.ticker.lagSmoothing(0);
   }, []);
 
   // Imperative tween — runs the same frame as hover, no render-then-effect lag.
@@ -174,6 +215,12 @@ export function ServicesExpandingGrid({ services }: { services: ExpandingService
   // Open choreography: incoming card widens immediately, its text appears
   // after 380ms delay (CSS) once width is mostly open.
   const tweenTo = React.useCallback((next: number | null) => {
+    // First-load flinch guard: a cursor parked over the section (or scroll
+    // restoration landing on it) fires mouseenter during hydration and the
+    // card expands before the user has moved — looks like a layout bug.
+    // Ignore activations for the first 600ms; real hover after that is
+    // unchanged. SSR/initial flex-grow stays a stable equal 1 for all cards.
+    if (next !== null && mountedAt.current && performance.now() - mountedAt.current < 600) return;
     const prev = activeRef.current;
     if (prev === next) return;
     activeRef.current = next;
@@ -198,6 +245,44 @@ export function ServicesExpandingGrid({ services }: { services: ExpandingService
       });
     });
   }, []);
+
+  // Activation gate: only a real pointer move, after scrolling settled.
+  // Synthetic mousemove from content sliding under a parked cursor has
+  // unchanged clientX/Y and/or arrives while scrollingRef is true.
+  const handlePointerMove = React.useCallback(
+    (idx: number, e: React.MouseEvent) => {
+      const prev = lastPointer.current;
+      lastPointer.current = { x: e.clientX, y: e.clientY };
+      if (scrollingRef.current) return;
+      if (prev && prev.x === e.clientX && prev.y === e.clientY) return;
+      tweenTo(idx);
+    },
+    [tweenTo]
+  );
+
+  // Collapse on leave, but not when scrolling slides the row away from a
+  // parked cursor (that collapse is the same flinch). If leave was
+  // suppressed, the next real pointer move outside the row collapses it.
+  const handleMouseLeave = React.useCallback(() => {
+    if (scrollingRef.current) return;
+    tweenTo(null);
+  }, [tweenTo]);
+
+  React.useEffect(() => {
+    const onWindowMove = (e: MouseEvent) => {
+      const prev = lastPointer.current;
+      lastPointer.current = { x: e.clientX, y: e.clientY };
+      if (scrollingRef.current || activeRef.current === null) return;
+      if (prev && prev.x === e.clientX && prev.y === e.clientY) return;
+      const rect = desktopRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const outside =
+        e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+      if (outside) tweenTo(null);
+    };
+    window.addEventListener("mousemove", onWindowMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onWindowMove);
+  }, [tweenTo]);
 
   const isTouchDevice = () =>
     typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
@@ -272,8 +357,9 @@ export function ServicesExpandingGrid({ services }: { services: ExpandingService
 
       {/* Desktop: GSAP flex-grow accordion — fixed total width, cards compress */}
       <div
+        ref={desktopRef}
         className="hidden lg:flex lg:items-stretch lg:gap-3"
-        onMouseLeave={() => tweenTo(null)}
+        onMouseLeave={handleMouseLeave}
         role="list"
       >
         {services.map((service, idx) => (
@@ -285,7 +371,8 @@ export function ServicesExpandingGrid({ services }: { services: ExpandingService
             registerRef={(el) => {
               cardRefs.current[idx] = el;
             }}
-            onActivate={() => tweenTo(idx)}
+            onPointerMove={(e) => handlePointerMove(idx, e)}
+            onFocusActivate={() => tweenTo(idx)}
             onTap={(e) => {
               if (isTouchDevice() && activeRef.current !== idx) {
                 e.preventDefault();

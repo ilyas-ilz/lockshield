@@ -33,9 +33,11 @@
   --color-navy-700: #1a243d;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-tech: var(--font-chakra), ui-monospace, monospace;
+  /* Chakra fallback stays sans: monospace fallback made headings render
+     typewriter-style whenever the webfont missed first paint. */
+  --font-tech: var(--font-chakra), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   /* Admin UI face: rounded geometric sans, softer than Archivo for dense dashboards. */
-  --font-admin: "Manrope", var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-admin: var(--font-manrope), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   /* Semantic aliases onto the runtime theme vars below, so `text-foreground`,
      `divide-line` etc. resolve and still flip with `:root.dark`. These were used
@@ -73,8 +75,8 @@
 }
 
 :root {
-  --font-archivo: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-chakra: "Chakra Petch", ui-monospace, monospace;
+  /* --font-archivo/--font-chakra/--font-manrope come from next/font/local
+     classes on <html> (layout.tsx); do not redefine here. */
 
   --bg: #f7f8fa;
   --surface: #ffffff;
@@ -135,6 +137,25 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Lenis drives wheel scroll itself; CSS smooth-scroll on top of it
+       double-smooths the first wheel tick = first-scroll jump/flinch. */
+  }
+  html.lenis, html.lenis body { height: auto; }
+  html.lenis { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  /* Preload: no transitions until first frames/load settle, so hydration
+     state syncs (navbar shadow, reveal .in, hero covered) snap instead
+     of animating = first-load/first-scroll flinch. Removed by layout script. */
+  html.preload *, html.preload *::before, html.preload *::after {
+    transition: none !important;
+  }
+  html {
+    /* Reserve the scrollbar track from first paint: without this the
+       fixed header pill (and every centred .wrap) shifts sideways the
+       moment the scrollbar appears / Lenis engages on first load. */
+    scrollbar-gutter: stable;
   }
 
   /* Fixed floating header overlays content while scrolling - anchored
@@ -296,9 +317,13 @@
      or media moments. */
   .reveal {
     opacity: 0;
-    transform: translateY(34px);
+    transform: translateY(20px);
     transition: opacity 0.8s var(--ease-brand), transform 0.8s var(--ease-brand), clip-path 0.9s var(--ease-brand);
-    will-change: opacity, transform;
+  }
+  /* Desktop keeps GPU promotion (smooth reveals + hover accordions inside
+     revealed sections); mobile skips it — dozens of layers = phone jank. */
+  @media (min-width: 1024px) and (any-pointer: fine) {
+    .reveal { will-change: opacity, transform; }
   }
   .reveal-fade-left {
     transform: translateX(-36px);
@@ -317,6 +342,12 @@
     opacity: 1;
     transform: none;
     clip-path: inset(0 0 0 0 round 24px);
+  }
+  /* Already in the viewport at hydration (e.g. services head peeking
+     under the hero sheet on first load): show instantly, no rise/flinch.
+     Reveal.tsx adds this before paint via useLayoutEffect. */
+  .reveal.reveal-instant {
+    transition: none;
   }
   .reveal-clip:not(.in) {
     opacity: 0;
@@ -352,21 +383,14 @@
     animation-delay: 0.75s;
   }
 
-  /* Hero H1 line-mask reveal: each .line clips a span that slides up from
-     110% into place. */
+  /* Hero H1 lines: static, no line-mask slide. The masked translateY
+     reveal overlapped/clipped letters when the font swapped or the
+     sticky hero was scrolled mid-animation (ghost/duplicate heading). */
   .hero-line {
     display: block;
-    overflow: hidden;
-  }
-  @keyframes lineUp {
-    to {
-      transform: none;
-    }
   }
   .hero-line > span {
     display: inline-block;
-    transform: translateY(110%);
-    animation: lineUp 0.9s var(--ease-brand) forwards;
   }
 
   /* Marquee (clients strip): duplicate the track once in markup, this
@@ -581,6 +605,12 @@
       height: auto;
       min-height: 92svh;
     }
+    /* Mobile perf: no Ken Burns zoom repaint, shorter reveals, no sticky
+       hero compositing under the sheet while scrolling. */
+    .hero-pin [class*="heroKenBurns"] { animation: none !important; }
+    .reveal { transition-duration: 0.45s; transform: translateY(18px); }
+    .reveal.in { transform: none; }
+    .marquee-track { animation-duration: 40s; }
   }
 
   /* Mobile drawer sheet: the floating dark card rises + settles on open.

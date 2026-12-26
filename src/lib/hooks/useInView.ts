@@ -28,7 +28,11 @@ interface UseInViewOptions {
 export function useInView<T extends HTMLElement>(
   options: UseInViewOptions = {}
 ): [React.RefObject<T | null>, boolean] {
-  const { threshold = 0, rootMargin = "0px 0px -10% 0px", keepObserving = false } = options;
+  // Positive bottom margin pre-triggers ~25% of a viewport BEFORE the block
+  // enters, so the reveal rise is mostly done off-screen. The old -10%
+  // fired with the block already visible (services head under hero sheet)
+  // and the 34px rise read as a first-scroll flinch.
+  const { threshold = 0, rootMargin = "0px 0px 25% 0px", keepObserving = false } = options;
   const ref = React.useRef<T | null>(null);
   const [inView, setInView] = React.useState(false);
 

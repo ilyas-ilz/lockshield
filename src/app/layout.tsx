@@ -1,19 +1,46 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import { getEnv } from "@/lib/env";
 import { getPublicSettings } from "@/lib/public-data";
 import { DEFAULT_OPEN_GRAPH } from "@/lib/seo/site-metadata";
 import "./globals.css";
 
-// NOTE: Previously used `next/font/google` (Archivo + Chakra Petch).
-// That loader fetches Google Fonts CSS at *build time* and crashes the
-// Vercel build with `TypeError: Cannot read properties of null (reading '1')`
-// in `loader.js` when the fetched CSS / font-file URL shape isn't what the
-// pinned Next version expects (no offline fallback possible).
-// Load the fonts via <link> instead so the build never depends on outbound
-// Google Fonts access; rendering falls back to system fonts if blocked.
-const FONT_ARCHIVO = "'Archivo', ui-sans-serif, system-ui, -apple-system, sans-serif";
-const FONT_CHAKRA = "'Chakra Petch', ui-monospace, monospace";
+// Self-hosted via next/font/local (latin woff2 in ./fonts, from Google
+// Fonts). next/font/google fetched CSS at build time and crashed the
+// Vercel build; the <link> + display=optional replacement was worse:
+// cold loads missed the optional block period and headings rendered in
+// the fallback stack for the whole view (Chakra fallback was monospace).
+// Local files are preloaded by Next, swap in immediately, and the
+// fallback is a metric-adjusted sans — never monospace.
+const archivo = localFont({
+  src: "./fonts/Archivo-var.woff2",
+  weight: "300 800",
+  display: "swap",
+  preload: true,
+  variable: "--font-archivo",
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+});
+const chakraPetch = localFont({
+  src: [
+    { path: "./fonts/ChakraPetch-400.woff2", weight: "400" },
+    { path: "./fonts/ChakraPetch-500.woff2", weight: "500" },
+    { path: "./fonts/ChakraPetch-600.woff2", weight: "600" },
+    { path: "./fonts/ChakraPetch-700.woff2", weight: "700" },
+  ],
+  display: "swap",
+  preload: true,
+  variable: "--font-chakra",
+  fallback: ["Archivo", "ui-sans-serif", "system-ui", "sans-serif"],
+});
+const manrope = localFont({
+  src: "./fonts/Manrope-var.woff2",
+  weight: "400 800",
+  display: "swap",
+  preload: false,
+  variable: "--font-manrope",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
 
 // WHY a fallback instead of letting getEnv() throw: this layout wraps every
 // route (admin + error pages included), so a bad env var must not take the
@@ -100,7 +127,16 @@ export async function generateMetadata(): Promise<Metadata> {
 const THEME_INIT_SCRIPT = `
 (function () {
   try {
-    if (!window.location.pathname.startsWith("/admin")) return;
+    if (!window.location.pathname.startsWith("/admin")) {
+      // Preload: kill transitions until load + 2 frames (globals.css).
+      document.documentElement.classList.add("preload");
+      window.addEventListener("load", function () {
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          document.documentElement.classList.remove("preload");
+        }); });
+      });
+      return;
+    }
     var stored = localStorage.getItem("ls-admin-theme");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     var isDark = stored ? stored === "dark" : prefersDark;
@@ -122,21 +158,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // any child content, only this element's own tag.
     <html
       lang="en-AE"
-      style={
-        {
-          "--font-archivo": FONT_ARCHIVO,
-          "--font-chakra": FONT_CHAKRA,
-        } as React.CSSProperties
-      }
+      className={`${archivo.variable} ${chakraPetch.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased selection:bg-[#e01b24] selection:text-white">

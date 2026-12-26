@@ -81,6 +81,11 @@ export function Footer({ settings }: { settings: Partial<ISettings> }) {
                   Contact Us
                 </Link>
               </li>
+              <li>
+                <a href="https://www.lockshieldcart.com/" className="flex min-h-8 items-center text-sm transition-colors hover:text-white">
+                  Shop Fire Safety Supplies
+                </a>
+              </li>
             </ul>
 
             {/* The profile PDF is an action, not a route, so it sits below the

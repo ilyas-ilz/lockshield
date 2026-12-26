@@ -62,6 +62,9 @@ const nextConfig: NextConfig = {
     // WHY a long TTL: R2 keys are random per upload and never overwritten, so
     // an optimized variant can stay cached for a month without going stale.
     minimumCacheTTL: 2592000,
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 414, 640, 750, 828, 1080, 1280, 1600, 1920],
+    qualities: [65, 75], 
     remotePatterns: [
       ...(mediaCdnHost ? [{ protocol: "https" as const, hostname: mediaCdnHost }] : []),
     ],

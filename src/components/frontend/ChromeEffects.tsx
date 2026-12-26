@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  *   disabled on touch + reduced-motion so it never feels gimmicky.
  */
 export function ChromeEffects({ whatsapp = "" }: { whatsapp?: string }) {
-  const [progress, setProgress] = React.useState(0);
+  const progressRef = React.useRef<HTMLDivElement>(null);
   const [showTop, setShowTop] = React.useState(false);
   const whatsappNumber = (whatsapp || "").replace(/[^0-9]/g, "");
 
@@ -24,8 +24,9 @@ export function ChromeEffects({ whatsapp = "" }: { whatsapp?: string }) {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-        setShowTop(window.scrollY > 800);
+        // Direct DOM write, no React re-render per scroll frame.
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        setShowTop((prev) => { const next = window.scrollY > 800; return prev === next ? prev : next; });
       });
     };
     onScroll();
@@ -67,7 +68,7 @@ export function ChromeEffects({ whatsapp = "" }: { whatsapp?: string }) {
   return (
     <>
       <div className="width-before-scroll-bar pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent" aria-hidden>
-        <div className="h-full origin-left bg-brand-500" style={{ transform: `scaleX(${progress})` }} />
+        <div ref={progressRef} className="h-full origin-left bg-brand-500" style={{ transform: "scaleX(0)" }} />
       </div>
 
       {/* Bottom-right floating stack — one container, fixed 12px gap.

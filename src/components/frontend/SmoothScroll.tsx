@@ -16,6 +16,13 @@ gsap.registerPlugin(ScrollTrigger);
 export function SmoothScroll() {
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Mobile/touch: native scroll is GPU-accelerated and lag-free; Lenis +
+    // GSAP ticker on every touch frame was a main mobile jank source.
+    // Touchscreen laptops report pointer:coarse as primary but still have a
+    // fine pointer (mouse/trackpad) — those are desktop, keep Lenis there.
+    // Only true touch-only devices (no fine pointer at all) skip it.
+    const touchOnly = window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
+    if (touchOnly || window.innerWidth < 1024) return;
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -42,7 +49,9 @@ export function SmoothScroll() {
     };
     document.addEventListener("click", onClick);
 
-    const refresh = () => ScrollTrigger.refresh();
+    // Refresh recalculates scrub positions; doing it on load while the
+    // user already started scrolling jumps hero parallax mid-gesture.
+    const refresh = () => { if (window.scrollY < 4) ScrollTrigger.refresh(); };
     window.addEventListener("load", refresh);
 
     return () => {

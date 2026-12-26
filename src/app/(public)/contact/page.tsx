@@ -24,12 +24,44 @@ interface ContactSettings {
   phones?: string[];
   emails?: string[];
   whatsapp?: string;
+  openingHours?: string[];
   address?: {
     street?: string;
     locality?: string;
     country?: string;
     poBox?: string;
   };
+}
+
+/** "Mo-Sa 08:00-17:00" -> "Mon – Sat: 8:00 AM – 5:00 PM". Falls back to
+ *  the confirmed hours when Settings is empty or unparseable. */
+function formatOpeningHours(openingHours?: string | string[]): string {
+  const fallback = "Mon – Sat: 8:00 AM – 5:00 PM";
+  // Settings stores openingHours as string[] (schema.org list, e.g.
+  // ["Mo-Sa 08:00-17:00"]); accept a bare string too for safety.
+  const entries = (Array.isArray(openingHours) ? openingHours : [openingHours])
+    .map((h) => h?.trim())
+    .filter((h): h is string => Boolean(h));
+  if (!entries.length) return fallback;
+  const formatted = entries.map((entry) => formatOpeningHoursEntry(entry));
+  return formatted.every(Boolean) ? formatted.join(", ") : fallback;
+}
+
+function formatOpeningHoursEntry(openingHours: string): string | null {
+  const fallback = null;
+  const match = openingHours.trim().match(/^([A-Za-z]{2})(?:-([A-Za-z]{2}))?\s+(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/);
+  if (!match) return fallback;
+  const days: Record<string, string> = { Mo: "Mon", Tu: "Tue", We: "Wed", Th: "Thu", Fr: "Fri", Sa: "Sat", Su: "Sun" };
+  const from = days[match[1]!];
+  const to = match[2] ? days[match[2]] : undefined;
+  if (!from || (match[2] && !to)) return fallback;
+  const time = (h: string, m: string) => {
+    const hour = Number(h);
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const display = hour % 12 === 0 ? 12 : hour % 12;
+    return `${display}:${m} ${suffix}`;
+  };
+  return `${from}${to ? ` – ${to}` : ""}: ${time(match[3]!, match[4]!)} – ${time(match[5]!, match[6]!)}`;
 }
 
 export default async function ContactPage() {
@@ -55,6 +87,9 @@ export default async function ContactPage() {
   // Fall back to the business phone, never a placeholder number.
   const whatsapp = (settings.whatsapp || phone).replace(/[^0-9]/g, "");
 
+  // Display hours come from admin Settings openingHours (schema format,
+  // e.g. "Mo-Sa 08:00-17:00") so contact page, schema and GBP stay in step.
+  const workingHours = formatOpeningHours(settings.openingHours);
   const legalName = settings.legalName || "LOCK SHIELD Firefighting and Safety Equipment Installation LLC";
   const fullAddress = formatAddressLine(settings.address);
   // WHY a query embed, not a fixed pb= URL: the old embed was pinned to a
@@ -151,7 +186,7 @@ export default async function ContactPage() {
 
               <div className="flex items-center gap-2 border-t border-[var(--marketing-line)] pt-4 text-xs font-semibold text-ink/55">
                 <Clock className="size-4 text-ink/40" />
-                <span>Working Hours: Mon – Sat: 8:00 AM – 6:00 PM (24/7 On-Call)</span>
+                <span>Working Hours: {workingHours} (24/7 On-Call)</span>
               </div>
             </Reveal>
 

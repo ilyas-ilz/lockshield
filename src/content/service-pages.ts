@@ -180,6 +180,7 @@ const AMC: ServicePageContent = {
     { label: "Kitchen fire suppression systems", href: "/services/kitchen-fire-suppression-systems" },
     { label: "FM-200 fire suppression systems", href: "/services/fm-200-special-systems" },
     { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+    { label: "Shop replacement fire alarm detectors on LockShield Cart", href: "https://www.lockshieldcart.com/product-category/lock-shield-cart/fire-alarm-detectors/" },
   ],
 };
 
@@ -562,6 +563,7 @@ const EXTINGUISHER: ServicePageContent = {
     { label: "Kitchen fire suppression systems", href: "/services/kitchen-fire-suppression-systems" },
     { label: "Fire system products supply", href: "/services/fire-system-products-supply" },
     { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+    { label: "Buy new fire extinguishers on LockShield Cart", href: "https://www.lockshieldcart.com/product-category/fire-extinguishers/" },
   ],
 };
 
@@ -707,6 +709,7 @@ const KITCHEN: ServicePageContent = {
     { label: "Fire extinguisher refilling and testing", href: "/services/fire-extinguisher-refilling" },
     { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
     { label: "Project: Farsi Restaurant kitchen suppression", href: "/projects/farsi-restaurant" },
+    { label: "Shop kitchen fire safety supplies on LockShield Cart", href: "https://www.lockshieldcart.com/" },
   ],
 };
 
@@ -778,6 +781,8 @@ const PRODUCTS: ServicePageContent = {
     { label: "Fire alarm installation", href: "/services/fire-alarm-installation" },
     { label: "Fire alarm and fire fighting AMC", href: "/services/annual-maintenance-contract" },
     { label: "Civil Defence drawings and approval", href: "/services/designing-drawing-civil-defence-approval" },
+    { label: "Browse fire safety equipment on LockShield Cart", href: "https://www.lockshieldcart.com/" },
+    { label: "Shop fire extinguishers on LockShield Cart", href: "https://www.lockshieldcart.com/product-category/fire-extinguishers/" },
   ],
 };
 

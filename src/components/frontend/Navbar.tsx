@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Phone, Menu, X, ArrowRight, ChevronRight, Home, Users, Flame, Building2, Newspaper, Briefcase, Mail, MessageCircle, Globe } from "lucide-react";
+import { Phone, Menu, X, ArrowRight, ChevronRight, Home, Users, Flame, Building2, Newspaper, Briefcase, Mail, MessageCircle, Globe, ShoppingCart } from "lucide-react";
 import { QuoteModal } from "./QuoteModal";
 import { formatPhoneDisplay } from "@/lib/format";
 
@@ -22,6 +22,8 @@ const NAV_LINKS = [
   { href: "/blog", label: "Blog", icon: Newspaper },
   { href: "/career", label: "Careers", icon: Briefcase },
   { href: "/contact", label: "Contact", icon: Mail },
+  // Sister supply store (same company): normal followed link, no nofollow.
+  { href: "https://www.lockshieldcart.com/", label: "Shop Supplies", icon: ShoppingCart },
 ];
 
 /* Brand glyphs (lucide-react no longer ships brand icons): tiny inline
@@ -69,15 +71,15 @@ export function Navbar({ phone = "+971 4 272 7333", siteName = "Lock Shield", so
   const pathname = usePathname();
   const [quoteOpen, setQuoteOpen] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // NO scrolled state, deliberately. The header must stay fixed and
+  // visible at every scroll position with zero class changes at any
+  // threshold: the previous scrolled-shadow flip (scrollY > 20) was the
+  // only scroll-linked change on the pill, and in production the pill
+  // vanished at ~80px scroll and re-entered sliding down clipped,
+  // settling by ~128px (header flinch). Constant shadow/background,
+  // no translate, no entrance animation, no remount — nothing for a
+  // scroll frame to retrigger.
 
   React.useEffect(() => {
     setMobileOpen(false);
@@ -133,17 +135,19 @@ export function Navbar({ phone = "+971 4 272 7333", siteName = "Lock Shield", so
 
   return (
     <>
-      {/* Fixed floating pill. Height is predictable by design (see --header-h
-          in globals.css: 72px mobile / 84px desktop): outer padding never
-          changes on scroll - only the shadow/border deepen. Heroes clear it
-          with their own top padding; only the hero may sit underneath. */}
-      <header className="width-before-scroll-bar fixed top-0 inset-x-0 z-40 py-2.5 sm:py-3">
+      {/* Fixed floating pill, always visible. Height is predictable by
+          design (see --header-h in globals.css: 72px mobile / 84px
+          desktop). Nothing about it changes on scroll — no hide-on-scroll,
+          no translateY, no entrance animation, no key remount, constant
+          shadow — so it can never vanish and drop back in mid-scroll.
+          transform-none/animation-none/transition-none are explicit guards
+          against any global animation utility reaching it. z-[45] sits
+          above .page-body (z-1) and hero (z-0), below drawer (z-50) and
+          scroll progress (z-60). Heroes clear it with their own top
+          padding; only the hero may sit underneath. */}
+      <header className="fixed top-0 inset-x-0 z-[45] transform-none animate-none transition-none py-2.5 sm:py-3">
         <div className="wrap">
-          <div
-            className={`glass-pill flex min-h-[52px] items-center justify-between gap-2 rounded-[26px] px-3 py-2 transition-shadow duration-300 sm:min-h-[60px] sm:rounded-[30px] sm:px-6 sm:py-2.5 ${
-              scrolled ? "shadow-[0_14px_36px_-12px_rgba(13,18,32,0.28)]" : ""
-            }`}
-          >
+          <div className="glass-pill flex min-h-[52px] flex-nowrap items-center justify-between gap-1.5 rounded-[26px] px-3 py-2 shadow-[0_14px_36px_-12px_rgba(13,18,32,0.28)] transform-none animate-none transition-none sm:min-h-[60px] sm:rounded-[30px] sm:px-4 sm:py-2.5 xl:gap-2 xl:px-5">
             {/* Logo - the real lockup, not a placeholder icon */}
             {/* min-h-11 for the 44px tap target; costs no header height since
                 the hamburger (size-11) already sets the pill's height. */}
@@ -157,24 +161,24 @@ export function Navbar({ phone = "+971 4 272 7333", siteName = "Lock Shield", so
                 className="size-9 shrink-0 transition-transform group-hover:scale-105 sm:size-11"
               />
               <div className="flex min-w-0 flex-col">
-                <span className="font-tech truncate text-base font-bold uppercase leading-none tracking-tight text-ink sm:text-xl">
+                <span className="font-tech truncate text-base font-bold uppercase leading-none tracking-tight text-ink sm:text-lg xl:text-xl">
                   {siteName}
                 </span>
-                <span className="mt-1 hidden text-[10px] font-medium uppercase leading-tight tracking-wider text-navy/75 sm:inline lg:hidden xl:inline">
+                <span className="mt-1 hidden max-w-[220px] truncate text-[10px] font-medium uppercase leading-tight tracking-wider text-navy/75 sm:inline lg:hidden 2xl:inline">
                   Firefighting &amp; Safety Equipment Installation LLC
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
+            <nav className="hidden min-w-0 flex-nowrap items-center gap-0 lg:flex">
               {NAV_LINKS.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors xl:px-3 xl:text-sm ${
+                    className={`whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-semibold transition-colors xl:px-2.5 xl:text-[13px] ${
                       active ? "bg-brand-500 text-white shadow-xs" : "text-gray-700 hover:bg-gray-100/70 hover:text-brand-500"
                     }`}
                   >
@@ -192,7 +196,7 @@ export function Navbar({ phone = "+971 4 272 7333", siteName = "Lock Shield", so
               <button
                 type="button"
                 onClick={() => setQuoteOpen(true)}
-                className="hidden min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-500 px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-brand-500/20 transition-all hover:bg-brand-600 active:scale-95 sm:min-h-10 sm:px-4 sm:text-sm lg:inline-flex cursor-pointer"
+                className="hidden min-h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-brand-500 px-3 py-2 text-xs font-semibold text-white shadow-md shadow-brand-500/20 transition-all hover:bg-brand-600 active:scale-95 sm:min-h-10 xl:px-3.5 xl:text-[13px] lg:inline-flex cursor-pointer"
               >
                 <span>Get a Quote</span>
                 <ArrowRight className="size-3.5" />
